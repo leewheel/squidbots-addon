@@ -344,7 +344,7 @@ function M.OnLine(name, message)
 	elseif message:find("^Mission done: ") then
 		M.status[name] = { state = "NONE" }
 		if M.watching == name then M.Unwatch(true) end
-		local count = tonumber(message:match("(%d+) items sent to you by mail") or "")
+		local count = tonumber(message:match("(%d+) 件已邮寄给你") or message:match("(%d+) items sent to you by mail") or "")
 		M.done[name] = count or 0
 		if SquidBotsLiteDB.missionOut then SquidBotsLiteDB.missionOut[name] = nil end
 		if SquidBotsLiteDB.missionOrder then SquidBotsLiteDB.missionOrder[name] = nil end
@@ -353,7 +353,7 @@ function M.OnLine(name, message)
 		local rest = message:match("^Mission done: (.*)$") or ""
 		if UIErrorsFrame then UIErrorsFrame:AddMessage(string.format(T("DONE"), name, rest), 1, 0.82, 0) end
 		M.RefreshPanel()
-	elseif message:find("^Mission refused: I am in High Risk") then
+	elseif message:find("^出征被拒：") or message:find("^Mission refused: I am in High Risk") then
 		-- Asked without "risk": the same mission again, once the player has read the warning.
 		M.risk[name] = true
 		local tried = M.tried[name]

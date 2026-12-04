@@ -3473,7 +3473,8 @@ local function OnSystem(message)
 		if message:find("^addaccount: ") then SquidBotsLite_AltsList.NoteAccount(added) end
 	end
 	-- "Linked accounts:" then "- name" lines, or "No linked accounts."
-	if message == "No linked accounts." then SquidBotsLiteDB.linked = {} end
+	--By leewheel 20261204 中文优先，兼容旧英文
+	if message == "没有关联的账号。" or message == "No linked accounts." then SquidBotsLiteDB.linked = {} end
 	if message == "Linked accounts:" then SquidBotsLiteDB.linked, readingLinks = {}, GetTime() + 2 end
 	local linked = readingLinks and GetTime() < readingLinks and message:match("^%- (%S+)$")
 	if linked and linked ~= "Unknown" then SquidBotsLiteDB.linked[linked] = true end
