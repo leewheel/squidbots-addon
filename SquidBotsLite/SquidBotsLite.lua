@@ -119,6 +119,8 @@ local STRINGS = {
 		ROLES_ON = "Automatic roles on: a bot of unknown role is asked \"co ?\" once, answer hidden.",
 		OUTDATED = "SquidBots Manager %s is older than CoA Bots %s on this server. New version: https://github.com/Zyth45/squidbots-addon/releases/latest",
 		ROLES_OFF = "Automatic roles off.",
+		ACKS = "%d bots: %s", ACKS_ON = "In a raid, the bots' \"Following\", \"Staying\"... come as one line.",
+		ACKS_OFF = "In a raid, each bot's \"Following\", \"Staying\"... shows again.",
 		SPECS = "Specializations", SPEC_MENU = "Specialization", SPEC_OPEN = "All the group's specializations...",
 		MY_ROLE = "My role:", ROLE_TANK = "Tank", ROLE_HEAL = "Healer", ROLE_DPS = "Damage", SUPPORT = "support",
 		SPEC_PICK = "Spec", SPECS_REFRESH = "Refresh", BALANCE = "Balance the group",
@@ -130,7 +132,7 @@ local STRINGS = {
 		BALANCE_DONE = "Group: %s.", BALANCE_MISSING = "No bot in the group can play %s.",
 		BALANCE_WAIT = "Asking the bots for their specializations...", BALANCE_RAID = "In a raid, the raid command already sets the roles: pick specializations bot by bot.",
 		SPECS_NOT_BOT = "not a bot", SPEC_ASK = "Ask the bot", TIP_ROLE = "Switch to %s.", TIP_NO_ROLE = "No specialization of this role.",
-		HELP = "SquidBots Manager: /sbl (show/hide), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <name>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl minimap (its button), /sbl gm (GM only), /sbl reset. Key bindings: Esc > Key Bindings > SquidBots Manager.",
+		HELP = "SquidBots Manager: /sbl (show/hide), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <name>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (its button), /sbl gm (GM only), /sbl reset. Key bindings: Esc > Key Bindings > SquidBots Manager.",
 		SCALE_SET = "SquidBots Manager bar size: %s (this character).", SCALE_BAD = "Bar size: a number from 0.5 to 2, for example /sbl scale 1.2",
 		LANG_SET = "SquidBots Manager language: English.", CHANNEL_SET = "SquidBots Manager asks in: %s",
 	},
@@ -249,6 +251,8 @@ local STRINGS = {
 		ROLES_ON = "Rôles automatiques activés : un bot au rôle inconnu reçoit « co ? » une fois, réponse masquée.",
 		OUTDATED = "SquidBots Manager %s est plus ancien que CoA Bots %s sur ce serveur. Nouvelle version : https://github.com/Zyth45/squidbots-addon/releases/latest",
 		ROLES_OFF = "Rôles automatiques désactivés.",
+		ACKS = "%d bots : %s", ACKS_ON = "En raid, les « Following », « Staying »... des bots tiennent en une ligne.",
+		ACKS_OFF = "En raid, le « Following », « Staying »... de chaque bot s'affiche de nouveau.",
 		SPECS = "Spécialisations", SPEC_MENU = "Spécialisation", SPEC_OPEN = "Toutes les spécialisations du groupe...",
 		MY_ROLE = "Mon rôle :", ROLE_TANK = "Tank", ROLE_HEAL = "Soigneur", ROLE_DPS = "DPS", SUPPORT = "soutien",
 		SPEC_PICK = "Spé", SPECS_REFRESH = "Actualiser", BALANCE = "Équilibrer le groupe",
@@ -260,7 +264,7 @@ local STRINGS = {
 		BALANCE_DONE = "Groupe : %s.", BALANCE_MISSING = "Aucun bot du groupe ne peut jouer %s.",
 		BALANCE_WAIT = "Demande de leurs spécialisations aux bots...", BALANCE_RAID = "En raid, la commande de raid répartit déjà les rôles : choisissez les spécialisations bot par bot.",
 		SPECS_NOT_BOT = "pas un bot", SPEC_ASK = "Demander au bot", TIP_ROLE = "Passer en %s.", TIP_NO_ROLE = "Aucune spécialisation de ce rôle.",
-		HELP = "SquidBots Manager : /sbl (afficher/cacher), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <nom>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl minimap (son bouton), /sbl gm (MJ), /sbl reset. Raccourcis : Échap > Raccourcis > SquidBots Manager.",
+		HELP = "SquidBots Manager : /sbl (afficher/cacher), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <nom>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (son bouton), /sbl gm (MJ), /sbl reset. Raccourcis : Échap > Raccourcis > SquidBots Manager.",
 		SCALE_SET = "Taille de la barre SquidBots Manager : %s (ce personnage).", SCALE_BAD = "Taille de la barre : un nombre de 0,5 à 2, par exemple /sbl scale 1.2",
 		LANG_SET = "Langue de SquidBots Manager : français.", CHANNEL_SET = "SquidBots Manager demande dans : %s",
 	},
@@ -1304,16 +1308,26 @@ function who.Kind(name)
 	if name:find(" Bot$") then return "random" end
 end
 
+-- 3.5: in a battleground or an arena the group's channel is BATTLEGROUND, and a member known as a bot but of unknown
+-- role is asked too: nothing is whispered there (the "co ?" probe stays off), a realm that adds the role to its
+-- answer ("IAM <kind> <master> <tank|heal|dps>") fills the role icons without a word in the chat.
+function who.Channel(raid)
+	local _, instanceType = IsInInstance()
+	if instanceType == "pvp" or instanceType == "arena" then return "BATTLEGROUND", true end
+	return raid and "RAID" or "PARTY", false
+end
+
 function who.Ask()
 	local raid = GetNumRaidMembers() > 0
 	if not raid and GetNumPartyMembers() == 0 then return end
 	local now = GetTime()
 	if now - who.asked < who.ASK_GAP then return end
+	local channel, pvp = who.Channel(raid)
 	local store, unknown = who.Store(), {}
 	local count = raid and GetNumRaidMembers() or GetNumPartyMembers()
 	for i = 1, count do
 		local name = UnitName((raid and "raid" or "party") .. i)
-		if name and name ~= UNKNOWNOBJECT and name ~= UnitName("player") and not store[name]
+		if name and name ~= UNKNOWNOBJECT and name ~= UnitName("player") and (not store[name] or (pvp and not roleByName[name]))
 			and not (who.askedName[name] and now - who.askedName[name] < who.RETRY) then
 			table.insert(unknown, name)
 		end
@@ -1321,7 +1335,7 @@ function who.Ask()
 	if #unknown == 0 then return end
 	who.asked = now
 	for _, name in ipairs(unknown) do who.askedName[name] = now end
-	SendAddonMessage("SQBA", "WHO?", raid and "RAID" or "PARTY")
+	SendAddonMessage("SQBA", "WHO?", channel)
 end
 
 function who.OnAddon(prefix, message, channel, sender)
@@ -1333,6 +1347,9 @@ function who.OnAddon(prefix, message, channel, sender)
 	if kind ~= "random" and kind ~= "alt" then return end
 	who.Store()[sender] = kind
 	knownBot[sender] = true
+	-- 3.5: a fourth field, when the realm sends it, is the bot's role.
+	local role = message:match("^IAM	%a+	[^	]*	(%a+)")
+	if (role == "tank" or role == "heal" or role == "dps") and not roleByName[sender] then roleByName[sender] = role end
 	SquidBotsLiteDB.whoRealms = SquidBotsLiteDB.whoRealms or {}
 	SquidBotsLiteDB.whoRealms[GetRealmName() or "?"] = true
 end
@@ -3508,10 +3525,67 @@ local function LooksLikeBot(name)
 	return IsCoaBot(name)
 end
 
+-- 3.5: in a battleground or an arena nothing is whispered, so a member's role (bot or player) is read without a word: a class with damage
+-- trees only says it, a WotLK class shows its talents to an inspection (the tree with most points gives the role, as
+-- in the specialization menu), one bot at a time. A CoA class waits for the realm's answer to "WHO?" (who.OnAddon).
+local pvpRole = { DPS_ONLY = { ROGUE = true, HUNTER = true, MAGE = true, WARLOCK = true },
+	GAP = 1.5, WAIT = 3, RETRY = 30, at = 0, tried = {} }
+
+function pvpRole.FromTalents(token, points)
+	local specs = WCR_SPECS[token]
+	if not specs then return end
+	local best, most = nil, 0
+	for i = 1, 3 do
+		if (points[i] or 0) > most then best, most = i, points[i] end
+	end
+	return best and specs[best][3]
+end
+
+function pvpRole.Tick(now)
+	local pending = pvpRole.pending
+	if pending and now - pending.at > pvpRole.WAIT then pvpRole.pending, pending = nil, nil end
+	local raid = GetNumRaidMembers()
+	for i = 1, raid > 0 and raid or 4 do
+		local unit = (raid > 0 and "raid" or "party") .. i
+		local name = UnitName(unit)
+		if name and name ~= UNKNOWNOBJECT and name ~= UnitName("player") and not roleByName[name] then
+			local _, token = UnitClass(unit)
+			if pvpRole.DPS_ONLY[token] then
+				roleByName[name] = "dps"
+			elseif WCR_SPECS[token] and not pvpRole.pending and now - pvpRole.at >= pvpRole.GAP
+				and not (pvpRole.tried[name] and now - pvpRole.tried[name] < pvpRole.RETRY)
+				and CanInspect(unit) and CheckInteractDistance(unit, 1) and not (InspectFrame and InspectFrame:IsShown()) then
+				pvpRole.at, pvpRole.tried[name] = now, now
+				pvpRole.pending = { name = name, unit = unit, token = token, at = now }
+				NotifyInspect(unit)
+			end
+		end
+	end
+end
+
+function pvpRole.OnTalents()
+	local pending = pvpRole.pending
+	if not pending then return end
+	pvpRole.pending = nil
+	if UnitName(pending.unit) ~= pending.name or roleByName[pending.name] then return end
+	local points = {}
+	for i = 1, 3 do
+		local _, _, spent = GetTalentTabInfo(i, true)
+		points[i] = tonumber(spent) or 0
+	end
+	roleByName[pending.name] = pvpRole.FromTalents(pending.token, points)
+end
+pvpRole.frame = CreateFrame("Frame")
+pvpRole.frame:RegisterEvent("INSPECT_TALENT_READY")
+pvpRole.frame:SetScript("OnEvent", function() pvpRole.OnTalents() end)
+
 local function ProbeRoles()
 	if SquidBotsLiteDB.autoRoles == false then return end
 	local _, instanceType = IsInInstance()
-	if instanceType == "pvp" or instanceType == "arena" then return end
+	if instanceType == "pvp" or instanceType == "arena" then
+		pvpRole.Tick(GetTime())
+		return
+	end
 	local now = GetTime()
 	-- Every subgroup of a raid (the raid frames show a "?" for a role not known).
 	local raid = GetNumRaidMembers()
@@ -3554,8 +3628,14 @@ local function OnStrategies(message, sender)
 	end
 end
 
-local function HideProbe(_, _, message, name)
+-- 3.4.1: the "To [X Bot]: co ?" echo to a bot of the group is hidden whoever sent it (this addon, or the stand-alone
+-- DungeonClear addon asking roles too): forming a raid of bots showed one line per bot. The bot's answer still
+-- shows when this addon did not ask.
+local function HideProbe(_, event, message, name)
 	if (InProbeWindow(name) and message == "co ?") or AwaitsStrategies(name, message) or Hushed(name) then
+		return true
+	end
+	if event == "CHAT_MSG_WHISPER_INFORM" and message == "co ?" and name and IsCoaBot(name) and UnitOf(name) then
 		return true
 	end
 end
@@ -3563,6 +3643,50 @@ end
 for _, e in ipairs({ "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER" }) do
 	ChatFrame_AddMessageEventFilter(e, HideProbe)
 end
+
+-- 3.4.1: an order said to a raid or a battleground ("follow me", "stay here") made each bot whisper its fixed
+-- acknowledgement, 24 lines for a raid of 25. With more than 5 members those exact lines from a bot of the group
+-- are hidden and counted, and one line says it after a second. A free whisper or an AI MIND+ answer is never one of
+-- them; a group of 5 or less is unchanged. /sbl acks off shows each line again.
+local acks = { GATHER = 1, pending = {}, WORDS = { Following = "following", Staying = "staying", Fleeing = "fleeing",
+	["Running away"] = "running away", Grinding = "grinding", Attacking = "attacking",
+	["Moving away from group"] = "moving away from the group" } }
+
+function acks.Applies(message, name)
+	return SquidBotsLiteDB.ackSummary ~= false and acks.WORDS[message] ~= nil and GetNumRaidMembers() > 5
+		and name ~= nil and IsCoaBot(name) and UnitOf(name) ~= nil
+end
+
+-- Counted from the event (once), hidden by the filter (it runs once per chat frame).
+function acks.OnWhisper(message, name)
+	if not acks.Applies(message, name) then return end
+	local entry = acks.pending[message]
+	if not entry then
+		entry = { count = 0, at = GetTime(), seen = {} }
+		acks.pending[message] = entry
+	end
+	if not entry.seen[name] then
+		entry.seen[name] = true
+		entry.count = entry.count + 1
+	end
+end
+
+function acks.Tick(now)
+	for message, entry in pairs(acks.pending) do
+		if now - entry.at >= acks.GATHER then
+			acks.pending[message] = nil
+			Print(string.format(L.ACKS, entry.count, SquidBotsLiteDB.lang == "fr" and message or acks.WORDS[message]))
+		end
+	end
+end
+
+ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER", function(_, _, message, name)
+	if acks.Applies(message, name) then return true end
+end)
+acks.frame = CreateFrame("Frame")
+acks.frame:RegisterEvent("CHAT_MSG_WHISPER")
+acks.frame:SetScript("OnEvent", function(_, _, message, name) acks.OnWhisper(message, name) end)
+acks.frame:SetScript("OnUpdate", function() if next(acks.pending) then acks.Tick(GetTime()) end end)
 
 local function OnWhisper(message, sender)
 	if OnSpecReply(message, sender) then return end
@@ -4385,6 +4509,9 @@ SlashCmdList["SQUIDBOTSLITE"] = function(message)
 	elseif command == "roles" then
 		SquidBotsLiteDB.autoRoles = string.lower(rest) ~= "off"
 		Print(SquidBotsLiteDB.autoRoles and L.ROLES_ON or L.ROLES_OFF)
+	elseif command == "acks" then
+		SquidBotsLiteDB.ackSummary = string.lower(rest) ~= "off"
+		Print(SquidBotsLiteDB.ackSummary and L.ACKS_ON or L.ACKS_OFF)
 	elseif command == "gm" then
 		-- No entry in the menu: a player without the right would only see an error.
 		SquidBotsLiteDB.gm = not SquidBotsLiteDB.gm
