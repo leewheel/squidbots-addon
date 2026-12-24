@@ -121,6 +121,7 @@ local STRINGS = {
 		ROLES_OFF = "Automatic roles off.",
 		ACKS = "%d bots: %s", ACKS_ON = "In a raid, the bots' \"Following\", \"Staying\"... come as one line.",
 		ACKS_OFF = "In a raid, each bot's \"Following\", \"Staying\"... shows again.",
+		GUILD_BOT = "A bot of your guild",
 		SPECS = "Specializations", SPEC_MENU = "Specialization", SPEC_OPEN = "All the group's specializations...",
 		MY_ROLE = "My role:", ROLE_TANK = "Tank", ROLE_HEAL = "Healer", ROLE_DPS = "Damage", SUPPORT = "support",
 		SPEC_PICK = "Spec", SPECS_REFRESH = "Refresh", BALANCE = "Balance the group",
@@ -253,6 +254,7 @@ local STRINGS = {
 		ROLES_OFF = "Rôles automatiques désactivés.",
 		ACKS = "%d bots : %s", ACKS_ON = "En raid, les « Following », « Staying »... des bots tiennent en une ligne.",
 		ACKS_OFF = "En raid, le « Following », « Staying »... de chaque bot s'affiche de nouveau.",
+		GUILD_BOT = "Un bot de votre guilde",
 		SPECS = "Spécialisations", SPEC_MENU = "Spécialisation", SPEC_OPEN = "Toutes les spécialisations du groupe...",
 		MY_ROLE = "Mon rôle :", ROLE_TANK = "Tank", ROLE_HEAL = "Soigneur", ROLE_DPS = "DPS", SUPPORT = "soutien",
 		SPEC_PICK = "Spé", SPECS_REFRESH = "Actualiser", BALANCE = "Équilibrer le groupe",
@@ -379,6 +381,8 @@ local STRINGS = {
 		ROLES_ON = "自动职责已开启：职责未知的机器人会被问一次「co ?」，回答不显示。",
 		OUTDATED = "SquidBots Lite %s 比服务器上的 CoA Bots %s 旧。新版本：https://github.com/Zyth45/squidbots-addon/releases/latest",
 		ROLES_OFF = "自动职责已关闭。",
+		-- By leewheel 20261224 回植上游 3.5.1：公会机器人徽记提示汉化
+		GUILD_BOT = "你所在公会的机器人",
 		SPECS = "专精", SPEC_MENU = "专精", SPEC_OPEN = "全队专精...",
 		MY_ROLE = "我的职责：", ROLE_TANK = "坦克", ROLE_HEAL = "治疗", ROLE_DPS = "伤害", SUPPORT = "辅助",
 		SPEC_PICK = "专精", SPECS_REFRESH = "刷新", BALANCE = "平衡队伍",
@@ -2610,6 +2614,32 @@ end
 -- ---------------------------------------------------------------------------
 -- Offer toasts
 -- ---------------------------------------------------------------------------
+-- 3.5.1: 公会机器人应征时在「邀请」按钮左侧显示公会徽记；服务端私聊同样带此徽记，
+-- 公会名单做兜底。每次应征重新请求名单（客户端会自行限流）。
+local guildTabard = { ICON = "Interface\\GossipFrame\\TabardGossipIcon", names = {} }
+
+function guildTabard.Refresh()
+	wipe(guildTabard.names)
+	if not IsInGuild() then return end
+	for i = 1, GetNumGuildMembers(true) do
+		local name = GetGuildRosterInfo(i)
+		if name then guildTabard.names[name] = true end
+	end
+end
+
+function guildTabard.Marked(message)
+	return message and message:find("TabardGossipIcon", 1, true) ~= nil or false
+end
+
+function guildTabard.Is(offer)
+	return offer.guild or (IsInGuild() and guildTabard.names[offer.name]) or false
+end
+
+guildTabard.frame = CreateFrame("Frame")
+guildTabard.frame:RegisterEvent("GUILD_ROSTER_UPDATE")
+guildTabard.frame:RegisterEvent("PLAYER_GUILD_UPDATE")
+guildTabard.frame:SetScript("OnEvent", function() guildTabard.Refresh() end)
+
 local function BuildToasts()
 	for i = 1, K.MAX_TOASTS do
 		local toast = CreateFrame("Frame", nil, bar)
@@ -2635,6 +2665,22 @@ local function BuildToasts()
 		toast.invite:SetWidth(56)
 		toast.invite:SetHeight(18)
 		toast.invite:SetPoint("RIGHT", -22, 0)
+		-- By leewheel 20261224 回植上游 3.5.1 公会徽记
+		toast.guild = CreateFrame("Frame", nil, toast)
+		toast.guild:SetWidth(16)
+		toast.guild:SetHeight(16)
+		toast.guild:SetPoint("RIGHT", toast.invite, "LEFT", -2, 0)
+		toast.guild:EnableMouse(true)
+		toast.guild.icon = toast.guild:CreateTexture(nil, "ARTWORK")
+		toast.guild.icon:SetAllPoints()
+		toast.guild.icon:SetTexture(guildTabard.ICON)
+		toast.guild:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_TOP")
+			GameTooltip:SetText(L.GUILD_BOT)
+			GameTooltip:Show()
+		end)
+		toast.guild:SetScript("OnLeave", function() GameTooltip:Hide() end)
+		toast.guild:Hide()
 		toast.invite:SetScript("OnClick", function(self)
 			local name = self:GetParent().offerName
 			if name then InviteUnit(name) end
@@ -2675,6 +2721,7 @@ local function RefreshToasts()
 			toast.text:SetText(offer.name)
 			toast.info:SetText("|cffaaaaaa" .. offer.class .. " " .. offer.level .. "|r")
 			SetRoleIcon(toast.role, offer.role)
+			if guildTabard.Is(offer) then toast.guild:Show() else toast.guild:Hide() end
 			toast:Show()
 		else
 			toast.offerName = nil
@@ -3744,7 +3791,9 @@ local function OnWhisper(message, sender)
 	for i = #toasts, 1, -1 do
 		if toasts[i].name == sender then table.remove(toasts, i) end
 	end
-	table.insert(toasts, { name = sender, level = level, class = class, role = role, expires = GetTime() + K.OFFER_SECONDS })
+	table.insert(toasts, { name = sender, level = level, class = class, role = role, expires = GetTime() + K.OFFER_SECONDS,
+		guild = guildTabard.Marked(message) })
+	if IsInGuild() then GuildRoster() end
 	lfgc.OnOffer(class)
 	-- Too many offers: drop the oldest of the role with the most offers (damage first), so a tank and a healer stay.
 	while #toasts > K.MAX_TOASTS do
