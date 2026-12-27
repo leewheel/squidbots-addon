@@ -1,6 +1,6 @@
 # SquidBots Manager
 
-A World of Warcraft 3.3.5 addon for [CoA Bots](https://github.com/Zyth45/mod-playerbots): your bots, without a window in the way. Current version: **3.5.1**, made for CoA Bots 3.5.0 and later.
+A World of Warcraft 3.3.5 addon for [CoA Bots](https://github.com/Zyth45/mod-playerbots): your bots, without a window in the way. Current version: **3.7.0**, made for CoA Bots 3.7.
 
 A thin bar of buttons, the bots' roles drawn straight onto the party frames you already have, and offers arriving as small toasts. And for those who play their own alts as bots: **My alts**, **teams**, and a **bot sheet** for every one of them (gear in 3D, bags, quests, talents, favourite mount).
 
@@ -18,7 +18,7 @@ The Active / Passive button shows where the bots stand: a charge arrow and *Acti
 
 The **Auto pull** button chooses whether the tank pulls on its own (arrow, *Auto pull*) or waits for you (shield, *No pull*): then it only fights what you or the group attack.
 
-When a bot dies, a **Release** button shows up at the end of the bar: dead bots release their spirit and run back to their body.
+When a bot dies, a **Release** button shows up at the end of the bar: dead bots release their spirit. In a dungeon or a raid they come back to life at the entrance (in a raid, not during a boss fight).
 
 Right-click the bar for profiles: **Farm** (hunt, loot, eat), **Strict follow**, **Dungeon**, plus two submenus:
 
@@ -37,7 +37,7 @@ Follow, Stay, Attack, Passive, Dungeon, Regroup and Release can each get a key, 
 
 ## Asking for bots
 
-The **Bots** button asks for a **tank**, a **healer**, **damage**, or all three. It types `lfg bot` in your Zone or Newcomers channel, exactly as you would. Free bots answer with an offer, shown as a toast above the bar with an **Invite** button. A bot of your guild has a small tabard left of Invite, the same tabard the server puts in its whisper.
+The **Bots** button asks for a **tank**, a **healer**, **damage**, or all three. It types `lfg bot` in your Zone or Newcomers channel, exactly as you would. Free bots answer with an offer, shown as a toast above the bar with an **Invite** button. **Complete my group** asks for the missing roles at once and adds an **Invite all** button. A bot of your guild has a small tabard left of Invite, the same tabard the server puts in its whisper.
 
 The same menu builds a **raid of 10 or 25 bots** in one click (`.playerbots coa raid`, CoA Bots 1.7 or later): tanks, healers and damage dealers, every bot with its role in the raid panel. Players can build one every 30 minutes, up to 5 raids of bots at a time on the realm; the server answers in chat.
 
@@ -135,8 +135,32 @@ Everything it sends is a chat command mod-playerbots already understands: it nev
 
 ## Changes
 
+**3.7.0** (for CoA Bots 3.7)
+- **Stat weights** (bot sheet, Info tab, or `/sbl weights <name>`): see how much your alt values each stat for its specialization, set any of them, give one or all back. Your own alts only; the alt keeps what it wears until its next loot, or Best gear. Needs CoA Bots 3.7.
+- **Fast pull mode** (Dungeon clear panel): runs straight into every pack and hardly stops for mana, for a group that outgears the dungeon. Needs CoA Bots 3.7.
+- **Key bindings to recruit**: ask for a tank, a healer or damage (Esc > Key Bindings > SquidBots Manager; no key is set by default).
+- Asking for bots: one ask every 2 seconds at most, for the menu, the keys, Complete my group and the classes together, so repeated clicks no longer fill the public channel.
+- **Your guild's bots first** in the offers, and picked first by Invite all.
+- **First steps**: three short bubbles by the bar on a new install, once. `/sbl tips` shows them again.
+- **Complete my group** (Bots menu): one click asks only for the roles missing in your group of 5, then **Invite all** above the offers takes just the bots you need. A member whose role is unknown is named, and counted as damage.
+- Bot sheet: Destroy, Best gear, Abandon quest and Automatic talents go to the bot named in the question, even if another sheet opened before you clicked Yes.
+- Chat: only the answers the addon asked for are hidden; anything else a bot says right after an automatic question shows again.
+- Raids: the grouped "Following" / "Staying"... line works in every language the bots speak.
+- Raids: the Specializations panel lists every member of the raid (10 rows, then it scrolls).
+- Passive and Auto pull are remembered over a /reload, and forgotten when the group is gone.
+- A bot that joins just after another is recognised without waiting for the next group change, and a lost role answer is asked once more.
+- A bar hidden with /sbl hide hides again once the last offer is gone.
+- World panel: a request without an answer is sent once more (never an order), and "Not on this realm" is no longer said for a feature that worked before.
+- Dungeon clear is found whatever the realm's language and with a dead tank, and the answer to Start is never hidden.
+- Dungeon clear: **Pause** only pauses and **Resume** only resumes, so a click on Pause no longer sets off a clear that had just paused by itself. A Resume the tank refuses is said in the chat.
+- Dungeon clear: after a /reload in the middle of a clear, its line under the bar and its panel show the state again at once.
+- Dungeon clear: a dungeon the realm does not open to it is said once, to every player of the group, not only to the bot's master.
+- Release: the tooltip says where the bots come back to life in a dungeon.
+- Known limit: the lines Dungeon Clear writes (why it stopped, what to do) come from the server, not from the addon: some can stay in English in the French addon. The addon itself is in English and French only.
+- "What is this bot doing?" shows on bots only, and its command is no longer said aloud on an older realm.
+
 **3.5.1** (2026-12-23, for CoA Bots 3.5.0 and later)
-- Offers: a bot of your guild has a small tabard left of the Invite button (tooltip "你所在公会的机器人" in zhCN), on every realm. It says what the server's tabard in the whisper says; the guild roster says it too.
+- Offers: a bot of your guild has a small tabard left of the Invite button (tooltip "A bot of your guild"), on every realm. It says what the server's tabard in the whisper says; the guild roster says it too.
 
 **3.5.0** (2026-12-13, for CoA Bots 3.5.0)
 - Version aligned with CoA Bots 3.5.0 (no functional change).
@@ -232,14 +256,12 @@ Everything it sends is a chat command mod-playerbots already understands: it nev
 - **Learn from my target (trainer)**: the whole group, or one bot, learns all a class or profession trainer teaches it (`trainer learn`).
 - **Gathering**: skill-ups only (CoA Bots 2.2 default) or everything, for the whole group (Bots > Gathering) or one bot (`nc +gather all` / `nc -gather all`).
 - Characters of linked accounts stay in My alts once logged in from here.
-- Thanks to Maky for the ideas.
 
 **2.1**
 - **Alts** button on the bar; My alts shows each alt's level, class, specialization and XP, logged-in alts first, and scrolls for a raid of alts.
 - **Teams** of alts (log a saved group in or out at once) and linked **Accounts**.
 - **Bot sheet**: gear with the bot in 3D and its item level, bags and bank (give, equip, use, sell, drag and drop), quests (abandon), talents (see them, and choose your alts' talents rank by rank, prerequisites followed), favourite mount, stats.
 - Menus close a second after the mouse leaves them.
-- Thanks to Maky for the ideas.
 
 **2.0**
 - Same number as CoA Bots 2.0: a 1.9.x addon on a 2.0 server says a new version is out.

@@ -1557,6 +1557,8 @@ function Handle.HELLO(name, f)
 	-- 3.1.6: 7th give to alt, 8th this bot's mute (0|1, so the realm has it), 9th trust.
 	A.hello = { from = name, catchup = f[3] == "1", silent = f[4] == "1", sheet = f[5] == "1", bags = f[6] == "1",
 		give = f[7] == "1", mute = f[8] == "0" or f[8] == "1", trust = f[9] == "1", at = GetTime() }
+	-- 10th field: stat weights on (1) or off (0) on this realm; nothing: not said.
+	if f[10] == "0" or f[10] == "1" then A.hello.weights = f[10] == "1" end
 	if f[8] == "0" or f[8] == "1" then
 		A.muted[name] = f[8] == "1"
 		-- Since 9ae695ff the realm keeps it per master, for all his bots, saved: its word wins (another PC, a /reload),
@@ -1774,7 +1776,7 @@ ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER", function(_, _, message, name
 end)
 
 ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function(_, _, message)
-	local name = message:match("^No player named '(.-)' is currently playing%.$")
+	local name = SquidBotsLite_OfflineName(message)
 	if name and A.sent[name] and GetTime() - A.sent[name] < OFFLINE_WAIT then return true end
 end)
 
@@ -1811,7 +1813,7 @@ frame:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4)
 			A.seen[added], A.gone[added], A.left[added] = GetTime(), nil, nil
 			A.RefreshTeam()
 		end
-		local gone = arg1:match("^No player named '(.-)' is currently playing%.$")
+		local gone = SquidBotsLite_OfflineName(arg1)
 		if gone and A.sent[gone] and GetTime() - A.sent[gone] < OFFLINE_WAIT then
 			A.gone[gone] = GetTime()
 			-- The handshake went to an alt gone meanwhile: another one soon.

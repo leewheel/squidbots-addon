@@ -36,6 +36,11 @@ local STRINGS = {
 		TIP_PROFILES = "Right click: profiles (farm, strict follow, dungeon).",
 		PROFILES = "Profiles", P_FARM = "Farm (hunt, loot, eat)", P_STRICT = "Strict follow",
 		P_DUNGEON = "Dungeon mode", P_LEAVE_DUNGEON = "Leave dungeon mode",
+		ASK_SOON = "One ask at a time: press again in 2 seconds.",
+		TIP1 = "First, the bots", TIP1_T = "Click here to ask for a tank, a healer or damage, or for all your group misses.",
+		TIP2 = "Then, their offers", TIP2_T = "Bots who want to come show up above this bar. Click Invite to take one.",
+		TIP3 = "Last, the orders", TIP3_T = "Follow, stay, attack... Point at a button to know what it does. Type /sbl to hide or show the bar.",
+		TIP_NEXT = "Next (%d/3)", TIP_END = "Got it",
 		ASK_TANK = "Ask for a tank", ASK_HEAL = "Ask for a healer", ASK_DPS = "Ask for damage", ASK_ALL = "Ask for all three",
 		LFG_CLASS = "LFG specific bot", LFG_CLASS_TITLE = "A bot of a class", LFG_EVERY = "One ask per class every minute", LFG_WAIT = "%s: wait %d s",
 		ROLE_TANK_SHORT = "Tank", ROLE_HEAL_SHORT = "Heal", ROLE_DPS_SHORT = "DPS",
@@ -55,16 +60,17 @@ local STRINGS = {
 		CMD_UNKNOWN = "This realm does not know the command %s.",
 		DC_NOT_IN_DUNGEON = "Dungeon clear starts inside a dungeon, with a tank bot in your group: it leads, you follow.", DC_ABSENT = "No dungeon clear on this realm: click Dungeon again for the SquidBots dungeon mode.", DC_NOT_INSTALLED = "Dungeon Clear not installed on this server: click Dungeon again for the SquidBots dungeon mode.",
 		TIP_DUNGEON_NODC = "Dungeon mode: bots stick to you, avoid ground effects, engage with you. Dungeon Clear is not installed on this server.", DC_ON = "On", DC_OFF = "Off", DC_PAUSE_B = "Pause", DC_SKIP_B = "Skip",
-		DC_P_DYN = "Dynamic", DC_P_LEEROY = "Leeroy", DC_P_ADV = "Advanced",
+		DC_P_DYN = "Dynamic", DC_P_LEEROY = "Leeroy", DC_P_ADV = "Advanced", DC_P_FAST = "Fast",
 		DC_BOSSES_T = "Bosses", DC_REFRESH = "Refresh", DC_GO = "Go", DC_NEXT = "Next boss: %s", DC_NONE = "none",
 		DC_NO_LIST = "No list yet: Refresh, inside a dungeon with a tank bot in your group.",
-		DC_PULL_T = "Pull mode", DC_STALLED = "blocked", DC_RESUME = "Resume",
+		DC_STILL_PAUSED = "Dungeon clear is still paused: the tank does not go on. Is someone in your group dead?", DC_PULL_T = "Pull mode", DC_STALLED = "blocked", DC_RESUME = "Resume",
 		TIP_DC_ON = "The tank leads the group through the dungeon, boss after boss, clearing the trash on the way. Inside a dungeon, with a tank bot in your group.",
 		TIP_DC_OFF = "Ends the clear: the bots come back to follow you.",
 		TIP_DC_PAUSE = "The tank stops where it is without ending the clear; click again to go on.",
 		TIP_DC_SKIP = "The tank gives up what it is on (a boss it cannot reach, a stuck step) and goes to the next boss. The skipped boss stays in the list: Go takes it back there.",
 		TIP_DC_P_DYN = "Pack by pack: walks into an easy one, pulls a big or tight one back to a camp. Best for most dungeons.",
-		TIP_DC_P_LEEROY = "Walks straight into every pack and fights there. Fastest, for dungeons you outgear.",
+		TIP_DC_P_LEEROY = "Walks straight into every pack and fights there, with the usual stops for mana.",
+		TIP_DC_P_FAST = "Runs straight into every pack and hardly stops for mana. For a group that outgears the dungeon.",
 		TIP_DC_P_ADV = "Pulls every pack back to a held camp before fighting it. Slowest and safest.",
 		TIP_DC_REFRESH = "Asks the tank for the list of bosses again.",
 		TIP_DC_GO = "The tank heads straight for this boss (and starts the clear if it was off).",
@@ -111,7 +117,7 @@ local STRINGS = {
 		ALTS_LINKED = "linked account", ALTS_FROM_LINKED = "From a linked account: logged in with it, it stays listed here.",
 		M_SHEET = "Bot sheet (gear, bags, quests)", M_STATS = "Stats (bags, money, xp)", M_GEAR = "Best gear", M_HEAL_ME = "Heal only me", M_HEAL_ALL = "Heal the whole group",
 		SUMMON = "Regroup", TIP_SUMMON = "Bots teleport next to you. Handy when one is stuck.",
-		RELEASE = "Release", TIP_RELEASE = "Shown when a bot is dead: dead bots release their spirit and run back to their body.",
+		RELEASE = "Release", TIP_RELEASE = "Shown when a bot is dead: dead bots release their spirit. In a dungeon or a raid they come back to life at the entrance (in a raid, not during a boss fight).",
 		ROLE_ORDERS = "Orders by role", R_TANK_ATTACK = "Tank: attack my target", R_DPS_ATTACK = "Damage: attack my target",
 		R_HEAL_FOLLOW = "Healers: follow me", R_HEAL_STAY = "Healers: stay here", R_MELEE_FLEE = "Melee: back to me, hold fire",
 		FORMATION = "Formation", F_NEAR = "Close (default)", F_LINE = "Line", F_CIRCLE = "Circle", F_SHIELD = "Shield around me",
@@ -122,6 +128,11 @@ local STRINGS = {
 		ACKS = "%d bots: %s", ACKS_ON = "In a raid, the bots' \"Following\", \"Staying\"... come as one line.",
 		ACKS_OFF = "In a raid, each bot's \"Following\", \"Staying\"... shows again.",
 		GUILD_BOT = "A bot of your guild",
+		COMPLETE = "Complete my group", COMPLETE_ASK = "Completing the group (you: %s). Missing: %s.",
+		COMPLETE_UNKNOWN = "Role unknown, counted as damage: %s.", COMPLETE_FULL = "Your group is already full.",
+		COMPLETE_RAID = "Complete my group is for a group of 5: in a raid, use the raid lines of this menu.",
+		COMPLETE_LEAD = "Only the group's leader can invite.", COMPLETE_DONE = "The group is complete.",
+		COMPLETE_MISSING = "Missing: %s", COMPLETE_UNKNOWN_SHORT = "Role unknown: %s", INVITE_ALL = "Invite all (%d)",
 		SPECS = "Specializations", SPEC_MENU = "Specialization", SPEC_OPEN = "All the group's specializations...",
 		MY_ROLE = "My role:", ROLE_TANK = "Tank", ROLE_HEAL = "Healer", ROLE_DPS = "Damage", SUPPORT = "support",
 		SPEC_PICK = "Spec", SPECS_REFRESH = "Refresh", BALANCE = "Balance the group",
@@ -133,7 +144,7 @@ local STRINGS = {
 		BALANCE_DONE = "Group: %s.", BALANCE_MISSING = "No bot in the group can play %s.",
 		BALANCE_WAIT = "Asking the bots for their specializations...", BALANCE_RAID = "In a raid, the raid command already sets the roles: pick specializations bot by bot.",
 		SPECS_NOT_BOT = "not a bot", SPEC_ASK = "Ask the bot", TIP_ROLE = "Switch to %s.", TIP_NO_ROLE = "No specialization of this role.",
-		HELP = "SquidBots Manager: /sbl (show/hide), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <name>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (its button), /sbl gm (GM only), /sbl reset. Key bindings: Esc > Key Bindings > SquidBots Manager.",
+		HELP = "SquidBots Manager: /sbl (show/hide), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <name>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl weights <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (its button), /sbl gm (GM only), /sbl tips (the first steps again), /sbl reset. Key bindings: Esc > Key Bindings > SquidBots Manager.",
 		SCALE_SET = "SquidBots Manager bar size: %s (this character).", SCALE_BAD = "Bar size: a number from 0.5 to 2, for example /sbl scale 1.2",
 		LANG_SET = "SquidBots Manager language: English.", CHANNEL_SET = "SquidBots Manager asks in: %s",
 	},
@@ -168,6 +179,11 @@ local STRINGS = {
 		TIP_PROFILES = "Clic droit : les profils (farm, suivi strict, donjon).",
 		PROFILES = "Profils", P_FARM = "Farm (chasse, butin, repas)", P_STRICT = "Suivi strict",
 		P_DUNGEON = "Mode donjon", P_LEAVE_DUNGEON = "Quitter le mode donjon",
+		ASK_SOON = "Une demande à la fois : appuyez de nouveau dans 2 secondes.",
+		TIP1 = "D'abord, les bots", TIP1_T = "Cliquez ici pour demander un tank, un soigneur ou des DPS, ou tout ce qui manque à votre groupe.",
+		TIP2 = "Ensuite, leurs offres", TIP2_T = "Les bots qui veulent venir s'affichent au-dessus de la barre. Cliquez sur Inviter pour en prendre un.",
+		TIP3 = "Enfin, les ordres", TIP3_T = "Suivre, rester, attaquer... Passez la souris sur un bouton pour savoir ce qu'il fait. Tapez /sbl pour cacher ou montrer la barre.",
+		TIP_NEXT = "Suivant (%d/3)", TIP_END = "Compris",
 		ASK_TANK = "Demander un tank", ASK_HEAL = "Demander un soigneur", ASK_DPS = "Demander des DPS", ASK_ALL = "Demander les trois",
 		LFG_CLASS = "LFG bot précis", LFG_CLASS_TITLE = "Un bot d'une classe", LFG_EVERY = "Une demande par classe par minute", LFG_WAIT = "%s : attendez %d s",
 		ROLE_TANK_SHORT = "Tank", ROLE_HEAL_SHORT = "Soin", ROLE_DPS_SHORT = "DPS",
@@ -188,16 +204,17 @@ local STRINGS = {
 		DC_NOT_IN_DUNGEON = "Dungeon clear se lance dans un donjon, avec un bot tank dans le groupe : il mène, vous suivez.", DC_NOT_INSTALLED = "Dungeon Clear n'est pas installé sur ce serveur : recliquez sur Donjon pour le mode donjon SquidBots.",
 		TIP_DUNGEON_NODC = "Mode donjon : les bots restent avec vous, évitent les zones au sol, engagent avec vous. Dungeon Clear n'est pas installé sur ce serveur.",
 		DC_ABSENT = "Pas de dungeon clear sur ce royaume : recliquez sur Donjon pour le mode donjon SquidBots.", DC_ON = "Démarrer", DC_OFF = "Arrêter", DC_PAUSE_B = "Pause", DC_SKIP_B = "Passer",
-		DC_P_DYN = "Dynamique", DC_P_LEEROY = "Leeroy", DC_P_ADV = "Avancé",
+		DC_P_DYN = "Dynamique", DC_P_LEEROY = "Leeroy", DC_P_ADV = "Avancé", DC_P_FAST = "Rapide",
 		DC_BOSSES_T = "Boss", DC_REFRESH = "Actualiser", DC_GO = "Go", DC_NEXT = "Prochain boss : %s", DC_NONE = "aucun",
 		DC_NO_LIST = "Pas encore de liste : Actualiser, dans un donjon avec un bot tank dans le groupe.",
-		DC_PULL_T = "Mode de pull", DC_STALLED = "bloqué", DC_RESUME = "Reprendre",
+		DC_STILL_PAUSED = "Dungeon clear est toujours en pause : le tank ne repart pas. Quelqu'un est mort dans le groupe ?", DC_PULL_T = "Mode de pull", DC_STALLED = "bloqué", DC_RESUME = "Reprendre",
 		TIP_DC_ON = "Le tank mène le groupe à travers le donjon, boss après boss, en nettoyant les packs en chemin. Dans un donjon, avec un bot tank dans le groupe.",
 		TIP_DC_OFF = "Arrête le clear : les bots reviennent vous suivre.",
 		TIP_DC_PAUSE = "Le tank s'arrête sur place sans finir le clear ; recliquez pour repartir.",
 		TIP_DC_SKIP = "Le tank abandonne ce qu'il fait (un boss qu'il n'atteint pas, une étape bloquée) et passe au boss suivant. Le boss passé reste dans la liste : Go l'y ramène.",
 		TIP_DC_P_DYN = "Pack par pack : fonce sur un pack facile, tire un pack gros ou serré vers un camp. Le meilleur choix pour la plupart des donjons.",
-		TIP_DC_P_LEEROY = "Fonce sur chaque pack et se bat sur place. Le plus rapide, pour les donjons où vous êtes bien équipés.",
+		TIP_DC_P_LEEROY = "Fonce sur chaque pack et se bat sur place, avec les arrêts habituels pour le mana.",
+		TIP_DC_P_FAST = "Fonce sur chaque pack et ne s'arrête presque pas pour le mana. Pour un groupe trop fort pour le donjon.",
 		TIP_DC_P_ADV = "Tire chaque pack vers un camp avant de le combattre. Le plus lent, le plus sûr.",
 		TIP_DC_REFRESH = "Redemande au tank la liste des boss.",
 		TIP_DC_GO = "Le tank va droit vers ce boss (et lance le clear s'il était arrêté).",
@@ -244,7 +261,7 @@ local STRINGS = {
 		ALTS_LINKED = "compte lié", ALTS_FROM_LINKED = "D'un compte lié : connecté une fois d'ici, il reste dans la liste.",
 		M_SHEET = "Fiche du bot (équipement, sacs, quêtes)", M_STATS = "Stats (sacs, argent, xp)", M_GEAR = "Meilleur équipement", M_HEAL_ME = "Ne soigner que moi", M_HEAL_ALL = "Soigner tout le groupe",
 		SUMMON = "Rappel", TIP_SUMMON = "Les bots se téléportent près de vous. Pratique quand l'un d'eux est coincé.",
-		RELEASE = "Libérer", TIP_RELEASE = "Visible quand un bot est mort : les bots morts libèrent leur esprit et rejoignent leur corps.",
+		RELEASE = "Libérer", TIP_RELEASE = "Visible quand un bot est mort : les bots morts libèrent leur esprit. En donjon ou en raid, ils reviennent à la vie à l'entrée (en raid, pas pendant un combat de boss).",
 		ROLE_ORDERS = "Ordres par rôle", R_TANK_ATTACK = "Tank : attaquer ma cible", R_DPS_ATTACK = "DPS : attaquer ma cible",
 		R_HEAL_FOLLOW = "Soigneurs : me suivre", R_HEAL_STAY = "Soigneurs : rester ici", R_MELEE_FLEE = "Corps à corps : revenir sans attaquer",
 		FORMATION = "Formation", F_NEAR = "Proche (par défaut)", F_LINE = "Ligne", F_CIRCLE = "Cercle", F_SHIELD = "Bouclier autour de moi",
@@ -255,6 +272,11 @@ local STRINGS = {
 		ACKS = "%d bots : %s", ACKS_ON = "En raid, les « Following », « Staying »... des bots tiennent en une ligne.",
 		ACKS_OFF = "En raid, le « Following », « Staying »... de chaque bot s'affiche de nouveau.",
 		GUILD_BOT = "Un bot de votre guilde",
+		COMPLETE = "Compléter mon groupe", COMPLETE_ASK = "Groupe à compléter (vous : %s). Il manque : %s.",
+		COMPLETE_UNKNOWN = "Rôle inconnu, compté comme DPS : %s.", COMPLETE_FULL = "Votre groupe est déjà complet.",
+		COMPLETE_RAID = "Compléter mon groupe vaut pour un groupe de 5 : en raid, prenez les lignes de raid de ce menu.",
+		COMPLETE_LEAD = "Seul le chef du groupe peut inviter.", COMPLETE_DONE = "Le groupe est complet.",
+		COMPLETE_MISSING = "Il manque : %s", COMPLETE_UNKNOWN_SHORT = "Rôle inconnu : %s", INVITE_ALL = "Tout inviter (%d)",
 		SPECS = "Spécialisations", SPEC_MENU = "Spécialisation", SPEC_OPEN = "Toutes les spécialisations du groupe...",
 		MY_ROLE = "Mon rôle :", ROLE_TANK = "Tank", ROLE_HEAL = "Soigneur", ROLE_DPS = "DPS", SUPPORT = "soutien",
 		SPEC_PICK = "Spé", SPECS_REFRESH = "Actualiser", BALANCE = "Équilibrer le groupe",
@@ -266,11 +288,25 @@ local STRINGS = {
 		BALANCE_DONE = "Groupe : %s.", BALANCE_MISSING = "Aucun bot du groupe ne peut jouer %s.",
 		BALANCE_WAIT = "Demande de leurs spécialisations aux bots...", BALANCE_RAID = "En raid, la commande de raid répartit déjà les rôles : choisissez les spécialisations bot par bot.",
 		SPECS_NOT_BOT = "pas un bot", SPEC_ASK = "Demander au bot", TIP_ROLE = "Passer en %s.", TIP_NO_ROLE = "Aucune spécialisation de ce rôle.",
-		HELP = "SquidBots Manager : /sbl (afficher/cacher), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <nom>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (son bouton), /sbl gm (MJ), /sbl reset. Raccourcis : Échap > Raccourcis > SquidBots Manager.",
+		HELP = "SquidBots Manager : /sbl (afficher/cacher), /sbl show, /sbl hide, /sbl scale 0.5-2, /sbl lang fr|en, /sbl channel <nom>, /sbl alts, /sbl dashboard, /sbl quests, /sbl spec, /sbl keys, /sbl missions, /sbl world, /sbl dc, /sbl bot <name>, /sbl weights <name>, /sbl icons, /sbl raidframes on|off, /sbl questask, /sbl sheettrade on|off, /sbl roles on|off, /sbl acks on|off, /sbl minimap (son bouton), /sbl gm (MJ), /sbl tips (revoir les premiers pas), /sbl reset. Raccourcis : Échap > Raccourcis > SquidBots Manager.",
 		SCALE_SET = "Taille de la barre SquidBots Manager : %s (ce personnage).", SCALE_BAD = "Taille de la barre : un nombre de 0,5 à 2, par exemple /sbl scale 1.2",
 		LANG_SET = "Langue de SquidBots Manager : français.", CHANNEL_SET = "SquidBots Manager demande dans : %s",
 	},
 	zh = {
+		-- By leewheel 20261228 补齐上游 3.7 新增界面词条汉化
+		ACKS = "%d 个机器人：%s", ACKS_ON = "在团队里，机器人的“跟随”“停留”等回应合并成一行显示。", ACKS_OFF = "在团队里，机器人的“跟随”“停留”等回应重新逐条显示。",
+		ASK_SOON = "每次只能询问一轮：请 2 秒后再按一次。",
+		COMPLETE = "补齐我的小队", COMPLETE_ASK = "正在补齐小队（你的职责：%s）。还缺：%s。",
+		COMPLETE_DONE = "小队已经补齐。", COMPLETE_FULL = "你的队伍已经满了。", COMPLETE_LEAD = "只有队长才能邀请。",
+		COMPLETE_MISSING = "还缺：%s", COMPLETE_RAID = "补齐小队只用于 5 人小队：团队里请使用本菜单的团队选项。",
+		COMPLETE_UNKNOWN = "职责未知，按伤害输出计算：%s。", COMPLETE_UNKNOWN_SHORT = "职责未知：%s",
+		DC_P_FAST = "快速拉怪", TIP_DC_P_FAST = "一路直冲每波怪，几乎不等回蓝。适合装备碾压副本的队伍。",
+		DC_STILL_PAUSED = "地下城清扫仍处于暂停：坦克不肯前进。是不是队伍里有人死了？",
+		INVITE_ALL = "全部邀请（%d）",
+		TIP1 = "第一步：叫机器人", TIP1_T = "点这里叫坦克、治疗或伤害机器人，或者一键叫齐小队缺的职责。",
+		TIP2 = "第二步：看应征", TIP2_T = "愿意来的机器人会在这条栏上方弹出来。点“邀请”拉其中一个。",
+		TIP3 = "第三步：下命令", TIP3_T = "跟随、停留、攻击……把鼠标放到按钮上看说明。输入 /sbl 隐藏或显示这条栏。",
+		TIP_NEXT = "下一步（%d/3）", TIP_END = "知道了",
 		FOLLOW = "跟随", STAY = "停留", ATTACK = "集火", PASSIVE = "被动", ACTIVE = "主动", DUNGEON = "地下城", ALTS_BAR = "小号", RECRUIT = "招募",
 		TIP_FOLLOW = "机器人跟随你。", TIP_STAY = "机器人留在原地。", TIP_ATTACK = "集火：机器人攻击你的目标。先只让坦克上：用「坦克拉我的目标」快捷键，或在图标上右键 > 按职责下令。",
 		TIP_ACTIVE = "主动：机器人正常战斗。点击改为被动：不开战，坦克也不再自行拉怪。",
@@ -453,7 +489,7 @@ local BAR_ORDER = { "follow", "stay", "attack", "passive", "pull", "dungeon", "s
 -- A member of unknown role is asked "co ?" this long after it shows up (a lfg recruit announces
 -- its role on its own first), and the "Strategies: ..." answer is hidden for K.PROBE_WINDOW seconds.
 -- 3.4: asked once per bot and session (no more retry every 30 s), never in a battleground or arena.
-K.PROBE_DELAY, K.PROBE_WINDOW, K.AUTO_HUSH = 3, 10, 10
+K.PROBE_DELAY, K.PROBE_WINDOW, K.PROBE_AGAIN, K.STATS_WINDOW = 3, 10, 120, 10
 local FORMATIONS = { { "near", "F_NEAR" }, { "line", "F_LINE" }, { "circle", "F_CIRCLE" }, { "shield", "F_SHIELD" },
 	{ "arrow", "F_ARROW" }, { "queue", "F_QUEUE" } }
 -- The Passive button shows the bots' current state: a charge arrow while they fight, Zzz while passive.
@@ -618,12 +654,12 @@ function ui.Rule(f, y)
 end
 local ROLE_BUTTON_ICONS = { tank = "Interface\\Icons\\Ability_Defend", heal = "Interface\\Icons\\Spell_Holy_FlashHeal",
 	dps = "Interface\\Icons\\Ability_MeleeDamage" }
-local BINDINGS = { { "follow", "FOLLOW" }, { "stay", "STAY" }, { "attack", "M_ATTACK" }, { "passive", "TOGGLE_PASSIVE" }, { "pull", "TOGGLE_PULL" },
+local BINDINGS = { { "asktank", "ASK_TANK" }, { "askheal", "ASK_HEAL" }, { "askdps", "ASK_DPS" }, { "follow", "FOLLOW" }, { "stay", "STAY" }, { "attack", "M_ATTACK" }, { "passive", "TOGGLE_PASSIVE" }, { "pull", "TOGGLE_PULL" },
 	{ "dungeon", "DUNGEON" }, { "summon", "SUMMON" }, { "alts", "ALTS" }, { "release", "RELEASE" } }
 
 local roleByName, badges, toasts = {}, {}, {}
 local firstSeen, probedAt = {}, {}
-local state = { order = "follow", passive = false, autoPull = true }
+local state = { order = "follow", passive = false, autoPull = true, probedTwice = {} }
 local bar, buttons, overlays, toastFrames = nil, {}, {}, {}
 
 local function Print(text)
@@ -704,16 +740,13 @@ local function Whisper(name, message)
 	SquidBotsLite_QuietWhisper(message, name)
 end
 
--- 3.4: a question the addon asks a bot on its own (the role probe, the alts' stats). With the AI chat of CoA Bots 3.4
--- a bot may take it for a line of conversation and answer in plain words: whatever it whispers back within
--- K.AUTO_HUSH seconds stays out of the chat frames (the addon still reads it).
-local autoHush = {}
-local function AutoAsk(name, message)
-	autoHush[name] = GetTime() + K.AUTO_HUSH
-	Whisper(name, message)
-end
-local function Hushed(name)
-	return name and autoHush[name] and GetTime() < autoHush[name]
+-- 3.7: only the addon's own question (its echo) and the answer it knows are hidden. From 3.4 to 3.5.1 every line of
+-- the bot was, for 10 s: an AI answer or an error got lost. The realm never talks back to "co ?" or "stats" any more.
+-- "No player named 'X' is currently playing.", in the client's language: the name, or nil.
+do
+	local text = type(ERR_CHAT_PLAYER_NOT_FOUND_S) == "string" and ERR_CHAT_PLAYER_NOT_FOUND_S or "No player named '%s' is currently playing."
+	local pattern = "^" .. text:gsub("[%^%$%(%)%.%[%]%*%+%-%?]", "%%%0"):gsub("%%s", "(.-)", 1) .. "$"
+	function SquidBotsLite_OfflineName(message) return message and message:match(pattern) end
 end
 
 -- The role a member queued as in the Dungeon Finder (3.3.5: three booleans; later clients: one word), else nil.
@@ -816,6 +849,22 @@ local function Ask(roles)
 	SendLfg("lfg bot " .. roles, function() AskWait(roles) end)
 end
 
+-- The channel is public: one ask every 2 s for the keys, the menu, "Complete my group" and the classes together.
+-- Another ask too soon is said, the same one again is just a double press.
+function state.MayAsk(what)
+	if state.askKeyAt and GetTime() - state.askKeyAt < 2 then
+		if what ~= state.askKey then Print(L.ASK_SOON) end
+		return
+	end
+	state.askKey, state.askKeyAt = what, GetTime()
+	return true
+end
+
+-- The "Bots" menu's asks and their key bindings (no key set by default).
+function SquidBotsLite_AskRole(role)
+	if bar and state.MayAsk(role) then Ask(role) end
+end
+
 -- No offer at all for a role a while later: say why (the server only sends bots close to the player's level)
 -- and what to do, instead of leaving the player waiting.
 AskWait = function(roles)
@@ -866,6 +915,7 @@ function lfgc.SetUntil(class, at)
 end
 
 function lfgc.Send(class, role)
+	if not state.MayAsk(class .. " " .. role) then return end
 	SendLfg("lfg bot " .. string.lower(class) .. " " .. role, function()
 		lfgc.asked = lfgc.asked or {}
 		lfgc.asked[class] = GetTime()
@@ -915,7 +965,7 @@ local menuFrame = CreateFrame("Frame", "SquidBotsLiteMenu", UIParent, "UIDropDow
 -- The game closes a menu only on a click in the world, not over an addon window, and its own hide delay does
 -- not apply to these menus: a menu of the addon closes a second after the mouse left it, or on a click on our panels.
 -- A menu opens at the cursor, the mouse on its very edge (or beside it, when the game flips it near the screen
--- bottom): it was closed a second later while the player had not moved yet (Maky, 2.9.1). The mouse now has to
+-- bottom): it was closed a second later while the player had not moved yet (2.9.1). The mouse now has to
 -- enter it once (with a few pixels to spare) before leaving counts, and an untouched menu stays FIRST seconds.
 local menuWatch = CreateFrame("Frame")
 menuWatch.FIRST, menuWatch.MARGIN = 6, 6
@@ -975,7 +1025,7 @@ local ShowAlts, ShowSpecs
 -- whisper comes back). The answer is kept out of the chat. dc.module: nil (not known yet), "on", "off" (installed,
 -- DungeonClear.Enable = 0), "absent".
 -- One table for all of it: the client allows 200 locals in a file's main chunk.
-local dc = { module = nil, probeAt = nil, waitUntil = nil, pull = nil, PROBE_DELAY = 8, PROBE_WAIT = 5, LINE_KEEP = 6,
+local dc = { module = nil, probeAt = nil, waitUntil = nil, pull = nil, PROBE_DELAY = 8, PROBE_WAIT = 5, HELLO_WAIT = 2, LINE_KEEP = 6,
 	REPROBE_GAP = 10, ABSENT_KEEP = 60 }
 
 -- The player's dot commands (.dc, .playerbots, .coaworld) are whispered to oneself, never said: the server runs a
@@ -1001,6 +1051,38 @@ end
 
 function dc.Send(args)
 	SquidBotsLite_Command(".dc " .. args)
+end
+
+-- 3.7: the same orders as addon messages, whispered to oneself: their answers ("DC" HELLO, DISABLED, STATUS, ERROR)
+-- are the same in every language, when the sentences of ".dc" are translated by the realm.
+function dc.Cmd(args)
+	SendAddonMessage("DC", "CMD\t" .. args, "WHISPER", UnitName("player"))
+end
+
+-- Pause and Resume say which one they mean (".dc pause" only toggles): a click on Pause can no longer set off again
+-- a clear that has just paused by itself. The button's label that changed under the mouse: that click is dropped.
+function dc.Pause()
+	local now = GetTime()
+	if dc.flipAt and now - dc.flipAt < 0.5 then return end
+	-- A safety only: the panel's button is off until a STATUS says a clear runs. Called with the state unknown, it asks
+	-- for it first, and dc.OnAddon pauses only a clear that runs. No answer in 2 s: the next call goes as it is.
+	if not dc.state and not dc.noHello and not (dc.stateAt and now - dc.stateAt >= 2) then
+		if not dc.stateAt then
+			dc.stateAt, dc.orderAt = now, now
+			dc.Cmd("status\tsilent")
+		end
+		dc.pauseAt = now
+		return
+	end
+	local resume = dc.state == "paused"
+	if dc.noHello then
+		dc.Send("pause")
+	else
+		dc.orderAt = now
+		dc.Cmd("pause\t" .. (resume and "resume" or "pause"))
+	end
+	-- The tank's refusal (someone dead) only reaches the bot's master: said to the others by dc.Tick.
+	dc.resumeUntil = resume and now + 5 or nil
 end
 
 -- ".dc on" needs to be inside a dungeon; the tank bot leads (a player tanking has no tank bot to lead).
@@ -1034,10 +1116,22 @@ function dc.Tick()
 		dc.capsAsked = true
 		SquidBotsLite_World.Send("CAPS?", "caps")
 	end
-	if dc.module or not dc.probeAt then return end
 	local now = GetTime()
+	if dc.resumeUntil and now > dc.resumeUntil then
+		dc.resumeUntil = nil
+		if dc.enabled and dc.state == "paused" then Print(L.DC_STILL_PAUSED) end
+	end
+	if dc.module or not dc.probeAt then return end
 	if not dc.waitUntil then
 		if now < dc.probeAt then return end
+		-- 3.7: the addon message first; ".dc status" only without an answer (no module, or one before 2.8.1).
+		if not dc.helloUntil then
+			dc.helloUntil, dc.lastProbe = now + dc.HELLO_WAIT, now
+			dc.Cmd("hello")
+			return
+		end
+		if now <= dc.helloUntil then return end
+		dc.helloUntil, dc.noHello = nil, true
 		dc.waitUntil, dc.lastProbe = now + dc.PROBE_WAIT, now
 		SendChatMessage(".dc status", "WHISPER", nil, UnitName("player"))
 	elseif now > dc.waitUntil then
@@ -1050,7 +1144,7 @@ end
 -- probe tells on or off; a probe that missed it ("absent") is made again.
 function SquidBotsLite_OnCaps(caps)
 	if caps.dc == "0" then
-		dc.noDc, dc.module, dc.waitUntil = true, "absent", nil
+		dc.noDc, dc.module, dc.waitUntil, dc.helloUntil = true, "absent", nil, nil
 		if dc.panel then dc.panel:Hide() end
 	elseif caps.dc == "1" then
 		dc.noDc = nil
@@ -1059,7 +1153,7 @@ function SquidBotsLite_OnCaps(caps)
 end
 
 function dc.Probing()
-	return dc.waitUntil and GetTime() <= dc.waitUntil
+	return dc.helloUntil or dc.waitUntil and GetTime() <= dc.waitUntil
 end
 
 function dc.InDungeon()
@@ -1086,35 +1180,63 @@ end
 -- frames see an event before our frame does, so their filter only reads, and the handler decides.
 function dc.IsAnswer(message)
 	return message:find("^mod%-dungeon%-clear is disabled on this server") or message == "No tank bot found in your group."
+		or message == "Aucun bot tank dans ton groupe." or message == "Kein Tank-Bot in deiner Gruppe."
 		or message == "This command must be used in-game."
+end
+
+-- An order of the player's (Start, Go...) just sent: its answer is never taken for the probe's and hidden.
+function dc.JustOrdered()
+	for text, at in pairs(dc.sent) do
+		if text:find("^%.dc ") and GetTime() - at < 3 then return true end
+	end
 end
 
 function dc.JustAnswered()
 	return dc.Probing() or (dc.answeredAt and GetTime() - dc.answeredAt < 1)
 end
 
+-- "Tanky|cfff00000: why" or "Tanky, Other|cfff00000: why", a bot's words to its master: the words, when one of the
+-- names is in the group. The colour is taken out first.
+function dc.BotLine(message)
+	local names, text = message:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):match("^([^:]+): (.+)$")
+	for name in (names or ""):gmatch("[^,%s]+") do
+		if name ~= UnitName("player") and SquidBotsLite_InGroup(name) then return text end
+	end
+end
+
 function dc.OnSystem(message)
+	local words = dc.BotLine(message)
+	if words then
+		dc.heard, dc.heardAt = words, GetTime()
+		-- The master reads why the tank does not go on: no need for our own line after it.
+		dc.resumeUntil = nil
+	end
 	if message:find("^mod%-dungeon%-clear is disabled on this server") then
 		if dc.Probing() then dc.answeredAt = GetTime() end
-		dc.module, dc.waitUntil = "off", nil
+		dc.module, dc.waitUntil, dc.helloUntil = "off", nil, nil
 	elseif dc.Probing() and dc.IsAnswer(message) then
-		dc.module, dc.waitUntil, dc.answeredAt = "on", nil, GetTime()
+		dc.module, dc.waitUntil, dc.helloUntil, dc.answeredAt = "on", nil, nil, GetTime()
 	end
 end
 
 function dc.OnWhisperBack(message, name)
 	if message == ".dc status" and name == UnitName("player") and dc.Probing() then
-		dc.module, dc.waitUntil, dc.answeredAt = "absent", nil, GetTime()
+		dc.module, dc.waitUntil, dc.helloUntil, dc.answeredAt = "absent", nil, nil, GetTime()
 	end
 end
+
+-- 3.7: "Complete my group": one ask for the roles missing in a group of 5, then "Invite all" above the offers
+-- (its functions are below CurrentRole).
+local complete = { invited = {}, queue = {}, PENDING = 20 }
 
 local function RecruitMenu()
 	local items = {
 		{ text = L.RECRUIT, isTitle = true, notCheckable = true },
-		{ text = L.ASK_TANK, notCheckable = true, func = function() Ask("tank") end },
-		{ text = L.ASK_HEAL, notCheckable = true, func = function() Ask("heal") end },
-		{ text = L.ASK_DPS, notCheckable = true, func = function() Ask("dps") end },
-		{ text = L.ASK_ALL, notCheckable = true, func = function() Ask("tank heal dps") end },
+		{ text = L.COMPLETE, notCheckable = true, func = function() complete.Start() end },
+		{ text = L.ASK_TANK, notCheckable = true, func = function() SquidBotsLite_AskRole("tank") end },
+		{ text = L.ASK_HEAL, notCheckable = true, func = function() SquidBotsLite_AskRole("heal") end },
+		{ text = L.ASK_DPS, notCheckable = true, func = function() SquidBotsLite_AskRole("dps") end },
+		{ text = L.ASK_ALL, notCheckable = true, func = function() SquidBotsLite_AskRole("tank heal dps") end },
 		{ text = L.LFG_CLASS, notCheckable = true, func = function()
 			-- The game closes its menus right after the click: the class list opens a frame later.
 			lfgc.opener = lfgc.opener or CreateFrame("Frame")
@@ -1167,10 +1289,32 @@ local function SetPassive(on)
 	return SendGroup("co -passive", state.autoPull and "@tank nc +coa auto pull" or "@tank nc -coa auto pull")
 end
 
+-- 3.7: Passive and Auto pull are kept for the character: after a /reload the bar said "Active" over bots still
+-- passive. Forgotten once the player has been alone for a while (new bots start active, auto pull on).
+state.ALONE = 10
+function state.Save()
+	SquidBotsLiteCharDB.bots = (state.passive or not state.autoPull) and { passive = state.passive, noPull = not state.autoPull } or nil
+end
+function state.Restore()
+	local kept = SquidBotsLiteCharDB.bots
+	if type(kept) ~= "table" then return end
+	state.passive, state.autoPull = kept.passive == true, kept.noPull ~= true
+end
+function state.Tick(now)
+	if GetNumPartyMembers() > 0 or GetNumRaidMembers() > 0 then state.aloneAt = nil return end
+	state.aloneAt = state.aloneAt or now
+	if now - state.aloneAt >= state.ALONE and (state.passive or not state.autoPull) then
+		state.passive, state.autoPull = false, true
+		state.Save()
+		Highlight()
+	end
+end
+
 -- The Auto pull button: passive bots keep it off until they wake, then the choice applies.
 local function SetAutoPull(on)
 	if not state.passive and not SendGroup(on and "@tank nc +coa auto pull" or "@tank nc -coa auto pull") then return false end
 	state.autoPull = on
+	state.Save()
 	Highlight()
 	return true
 end
@@ -1181,6 +1325,7 @@ local function SendOrder(...)
 	if state.passive then
 		if not SetPassive(false) then return false end
 		state.passive = false
+		state.Save()
 		Highlight()
 	end
 	return SendGroup(...)
@@ -1273,7 +1418,7 @@ local WCR_CLASSES = {
 local EXCLUDED_SPECS = { Eternal = true }
 -- Orders the addon sends to one bot after a switch (the server resets its strategies), kept out of the chat.
 local REAPPLY_ORDERS = { ["co +passive"] = true, ["nc -coa auto pull"] = true, ["co -wait for attack,+avoid aoe"] = true, stay = true }
-K.SPEC_ROWS = 4
+K.SPEC_ROWS, K.SPEC_ROW_H = 10, 26   -- 3.7: 10 rows, the rest of a raid scrolls
 local knownBot = {}
 -- 3.0: who is a bot, asked to the server instead of read from the name (AiPlayerbot.CoaBotSurname 0 or 2 gives
 -- random bots no "Bot" surname, or a common one). The addon sends "WHO?" on the group's addon channel (SQBA, unseen
@@ -1325,12 +1470,16 @@ function who.Ask()
 	local raid = GetNumRaidMembers() > 0
 	if not raid and GetNumPartyMembers() == 0 then return end
 	local now = GetTime()
-	if now - who.asked < who.ASK_GAP then return end
+	-- 3.7: too soon after the last question: asked at the end of the wait, not at the group's next change.
+	if now - who.asked < who.ASK_GAP then who.again = who.asked + who.ASK_GAP return end
+	who.again = nil
 	local channel, pvp = who.Channel(raid)
 	local store, unknown = who.Store(), {}
 	local count = raid and GetNumRaidMembers() or GetNumPartyMembers()
 	for i = 1, count do
 		local name = UnitName((raid and "raid" or "party") .. i)
+		-- Not named yet by the client: looked at again.
+		if not name or name == UNKNOWNOBJECT then who.again = now + who.ASK_GAP end
 		if name and name ~= UNKNOWNOBJECT and name ~= UnitName("player") and (not store[name] or (pvp and not roleByName[name]))
 			and not (who.askedName[name] and now - who.askedName[name] < who.RETRY) then
 			table.insert(unknown, name)
@@ -1366,6 +1515,12 @@ who.frame:SetScript("OnEvent", function(_, event, ...)
 	if not SquidBotsLiteDB then return end
 	if event == "CHAT_MSG_ADDON" then who.OnAddon(...) else who.Ask() end
 end)
+function who.Tick()
+	if who.again and GetTime() >= who.again then
+		who.again = nil
+		who.Ask()
+	end
+end
 local specsByName, specAskedAt, specHideUntil, pendingRole, reapplyAt, specAskedOnce, specSilent = {}, {}, {}, {}, {}, {}, {}
 local specsFrame, specRows = nil, {}
 local balancePending
@@ -1465,6 +1620,122 @@ local function CurrentRole(name)
 	return spec and spec.role or roleByName[name]
 end
 
+-- What a group of 5 misses: one tank, one healer, damage for the rest. The player counts in the role set in the
+-- Specializations panel. A member of unknown role takes a place as damage, and is named. A bot invited a moment
+-- ago counts already. nil and a string key when nothing can be asked.
+function complete.Plan()
+	if GetNumRaidMembers() > 0 then return nil, "COMPLETE_RAID" end
+	local me = UnitName("player")
+	if GetNumPartyMembers() > 0 and not IsGroupLeader(me) then return nil, "COMPLETE_LEAD" end
+	local have, unknown, free, now = { tank = 0, heal = 0, dps = 0 }, {}, 4, GetTime()
+	local mine = SquidBotsLiteDB.myRole or "dps"
+	have[mine] = have[mine] + 1
+	local inGroup = {}
+	for i = 1, GetNumPartyMembers() do
+		local name = UnitName("party" .. i)
+		free = free - 1
+		if name then inGroup[name] = true end
+		local role = name and (CurrentRole(name) or LfgRole("party" .. i))
+		if role then have[role] = have[role] + 1 else table.insert(unknown, name or "?") end
+	end
+	for name, invite in pairs(complete.invited) do
+		if inGroup[name] or now - invite.at > complete.PENDING then
+			complete.invited[name] = nil
+		else
+			free = free - 1
+			have[invite.role] = have[invite.role] + 1
+		end
+	end
+	local need = {}
+	free = math.max(0, free)
+	need.tank = math.min(free, have.tank > 0 and 0 or 1)
+	need.heal = math.min(free - need.tank, have.heal > 0 and 0 or 1)
+	need.dps = free - need.tank - need.heal
+	return need, nil, unknown, free
+end
+
+function complete.Words(need)
+	local parts = {}
+	for _, role in ipairs({ "tank", "heal", "dps" }) do
+		if need[role] > 0 then table.insert(parts, need[role] .. " " .. string.lower(L["ROLE_" .. string.upper(role)])) end
+	end
+	return table.concat(parts, ", ")
+end
+
+function complete.Start()
+	local need, why, unknown, free = complete.Plan()
+	if not need then Print(L[why]) return end
+	if free == 0 then Print(L.COMPLETE_FULL) return end
+	if not state.MayAsk("complete") then return end
+	Print(string.format(L.COMPLETE_ASK, L["ROLE_" .. string.upper(SquidBotsLiteDB.myRole or "dps")], complete.Words(need)))
+	if #unknown > 0 then Print(string.format(L.COMPLETE_UNKNOWN, table.concat(unknown, ", "))) end
+	local roles = {}
+	for _, role in ipairs({ "tank", "heal", "dps" }) do
+		-- One word per role is enough in the channel (up to 3 damage offers come); a GM's command makes one bot each.
+		for _ = 1, SquidBotsLiteDB.gm and need[role] or math.min(1, need[role]) do table.insert(roles, role) end
+	end
+	if not SquidBotsLiteDB.gm then complete.untilAt = GetTime() + K.OFFER_SECONDS end
+	Ask(table.concat(roles, " "))
+end
+
+-- The offers that fill the missing roles, in the order they are shown.
+function complete.Pick(need)
+	local left, picked = { tank = need.tank, heal = need.heal, dps = need.dps }, {}
+	for _, offer in ipairs(complete.Order()) do
+		if not complete.invited[offer.name] and (left[offer.role] or 0) > 0 then
+			left[offer.role] = left[offer.role] - 1
+			table.insert(picked, offer)
+		end
+	end
+	return picked
+end
+
+function complete.Invite(name)
+	for _, offer in ipairs(toasts) do
+		if offer.name == name then complete.invited[name] = { role = offer.role, at = GetTime() } end
+	end
+	InviteUnit(name)
+end
+
+function complete.InviteAll()
+	local need = complete.Plan()
+	if need then complete.queue = complete.Pick(need) end
+end
+
+-- With the offers' refresh, every 0.3 s: one invitation at a time, then the button and what is still missing.
+function complete.Tick()
+	local offer = table.remove(complete.queue, 1)
+	if offer then
+		for _, still in ipairs(toasts) do
+			if still.name == offer.name then complete.Invite(offer.name) break end
+		end
+	end
+	local button = complete.button
+	if not button then return end
+	if not complete.untilAt then button:Hide() return end
+	if GetNumPartyMembers() >= 4 and GetNumRaidMembers() == 0 then
+		-- Full: the offers left over could not be invited any more.
+		complete.untilAt, complete.queue = nil, {}
+		for i = #toasts, 1, -1 do table.remove(toasts, i) end
+		Print(L.COMPLETE_DONE)
+		button:Hide()
+		return
+	end
+	if #toasts == 0 and GetTime() > complete.untilAt then complete.untilAt = nil end
+	local need, _, unknown = complete.Plan()
+	if not need or #toasts == 0 then button:Hide() return end
+	local count = #complete.Pick(need)
+	button:SetText(string.format(L.INVITE_ALL, count))
+	if count > 0 and #complete.queue == 0 then button:Enable() else button:Disable() end
+	local words = complete.Words(need)
+	local text = words ~= "" and string.format(L.COMPLETE_MISSING, words) or ""
+	if #unknown > 0 then text = text .. "\n|cffffcc00" .. string.format(L.COMPLETE_UNKNOWN_SHORT, table.concat(unknown, ", ")) .. "|r" end
+	button.info:SetText(text)
+	button:ClearAllPoints()
+	button:SetPoint("BOTTOMLEFT", bar, "TOPLEFT", 0, 12 + #toasts * 36)
+	button:Show()
+end
+
 -- The specializations of a role a bot can play, the ones set aside by the server left out.
 local function SpecsForRole(name, role)
 	local found = {}
@@ -1550,10 +1821,11 @@ local function Reapply(name)
 end
 
 local function PartyNames()
-	local names = {}
-	for i = 1, 4 do
-		local name = UnitName("party" .. i)
-		if name and name ~= UNKNOWNOBJECT then table.insert(names, name) end
+	-- 3.7: the whole raid (party1-4 are only the player's own subgroup there).
+	local names, raid, me = {}, GetNumRaidMembers(), UnitName("player")
+	for i = 1, raid > 0 and raid or 4 do
+		local name = UnitName((raid > 0 and "raid" or "party") .. i)
+		if name and name ~= UNKNOWNOBJECT and name ~= me then table.insert(names, name) end
 	end
 	return names
 end
@@ -1786,8 +2058,10 @@ end
 local function RefreshSpecs()
 	if not specsFrame or not specsFrame:IsShown() then return end
 	local members = PartyNames()
+	FauxScrollFrame_Update(specsFrame.scroll, #members, K.SPEC_ROWS, K.SPEC_ROW_H)
+	local offset = FauxScrollFrame_GetOffset(specsFrame.scroll)
 	for i, row in ipairs(specRows) do
-		local name = members[i]
+		local name = members[offset + i]
 		row.botName = name
 		if name then
 			local info = specsByName[name]
@@ -1870,6 +2144,17 @@ local function RoleButton(parent, role, size, tipFunc, onClick)
 	return button
 end
 
+-- Asks the bots shown in the rows: four at once, the others one by one (TickSpecs), so that a raid does not send
+-- a burst of whispers.
+local function AskShownSpecs()
+	specsFrame.queue = {}
+	for i, row in ipairs(specRows) do
+		if row.botName then
+			if i <= 4 then AskSpecs(row.botName) else table.insert(specsFrame.queue, row.botName) end
+		end
+	end
+end
+
 local function BuildSpecs()
 	specsFrame = CreateFrame("Frame", "SquidBotsLiteSpecs", UIParent)
 	specsFrame:SetWidth(400)
@@ -1936,6 +2221,22 @@ local function BuildSpecs()
 		row:Hide()
 		specRows[i] = row
 	end
+	specsFrame.scroll = CreateFrame("ScrollFrame", "SquidBotsLiteSpecsScroll", specsFrame, "FauxScrollFrameTemplate")
+	specsFrame.scroll:SetPoint("TOPLEFT", 16, -66)
+	specsFrame.scroll:SetWidth(350)
+	specsFrame.scroll:SetHeight(K.SPEC_ROWS * K.SPEC_ROW_H)
+	specsFrame.scroll:SetScript("OnVerticalScroll", function(self, offset)
+		FauxScrollFrame_OnVerticalScroll(self, offset, K.SPEC_ROW_H, RefreshSpecs)
+	end)
+	-- Under the rows, as in My alts: the buttons take the clicks, the rows pass the wheel on.
+	specsFrame.scroll:SetFrameLevel(specsFrame:GetFrameLevel())
+	for _, row in ipairs(specRows) do
+		row:EnableMouseWheel(true)
+		row:SetScript("OnMouseWheel", function(_, delta)
+			local slider = _G.SquidBotsLiteSpecsScrollScrollBar
+			slider:SetValue(slider:GetValue() - delta * K.SPEC_ROW_H)
+		end)
+	end
 	specsFrame.balance = CreateFrame("Button", nil, specsFrame, "UIPanelButtonTemplate")
 	specsFrame.balance:SetWidth(150)
 	specsFrame.balance:SetHeight(22)
@@ -1954,9 +2255,7 @@ local function BuildSpecs()
 	specsFrame.refresh:SetWidth(90)
 	specsFrame.refresh:SetHeight(22)
 	specsFrame.refresh:SetPoint("LEFT", specsFrame.balance, "RIGHT", 8, 0)
-	specsFrame.refresh:SetScript("OnClick", function()
-		for _, name in ipairs(PartyNames()) do AskSpecs(name) end
-	end)
+	specsFrame.refresh:SetScript("OnClick", AskShownSpecs)
 	specsFrame.status = specsFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	specsFrame.status:SetPoint("LEFT", specsFrame.refresh, "RIGHT", 8, 0)
 	specsFrame.status:SetWidth(110)
@@ -1971,7 +2270,8 @@ end
 
 ShowSpecs = function()
 	specsFrame:Show()
-	for _, name in ipairs(PartyNames()) do AskSpecs(name) end
+	RefreshSpecs()
+	AskShownSpecs()
 	RefreshSpecs()
 end
 
@@ -1994,10 +2294,14 @@ local function TickSpecs()
 		end
 	end
 	if specsFrame and specsFrame:IsShown() then
-		for _, name in ipairs(PartyNames()) do
-			local info = specsByName[name]
-			if not info and not specAskedAt[name] and (not specAskedOnce[name] or now - specAskedOnce[name] > K.SPEC_REASK) then
-				AskSpecs(name)
+		local queued = specsFrame.queue and table.remove(specsFrame.queue, 1)
+		if queued and not specAskedAt[queued] then AskSpecs(queued) end
+		for _, row in ipairs(specRows) do
+			local name = not queued and row.botName
+			if name and not specsByName[name] and not specAskedAt[name]
+				and (not specAskedOnce[name] or now - specAskedOnce[name] > K.SPEC_REASK) then
+				-- In a raid, one bot at a time.
+				if AskSpecs(name) and GetNumRaidMembers() > 0 then break end
 			end
 		end
 	end
@@ -2251,7 +2555,7 @@ local function DeadMembers()
 		local unit = (raid > 0 and "raid" or "party") .. i
 		if UnitExists(unit) and UnitIsDead(unit) and not UnitIsGhost(unit) then
 			-- The name only: UnitName also returns the realm, "" for a member out of range or on a flight
-			-- path, and table.insert took it for a position (jealous-sound/azerothcore-wotlk-coa#5441).
+			-- path, and table.insert took it for a position (#5441).
 			local name = UnitName(unit)
 			if name and name ~= UnitName("player") and IsCoaBot(name) then table.insert(dead, name) end
 		end
@@ -2278,7 +2582,7 @@ local function BuildBar()
 			if SendOrder("attack") then SetOrder("attack") end
 		end },
 		{ "passive", K.ICON_ACTIVE, "ACTIVE", "TIP_ACTIVE", function()
-			if SetPassive(not state.passive) then state.passive = not state.passive; Highlight() end
+			if SetPassive(not state.passive) then state.passive = not state.passive; state.Save(); Highlight() end
 		end },
 		{ "pull", K.ICON_PULL_ON, "PULL_ON", "TIP_PULL_ON", function()
 			if dc.enabled then Print(L.TIP_PULL_DC) return end
@@ -2614,8 +2918,9 @@ end
 -- ---------------------------------------------------------------------------
 -- Offer toasts
 -- ---------------------------------------------------------------------------
--- 3.5.1: 公会机器人应征时在「邀请」按钮左侧显示公会徽记；服务端私聊同样带此徽记，
--- 公会名单做兜底。每次应征重新请求名单（客户端会自行限流）。
+-- 3.5.1: an offer from a bot of the player's guild has a tabard left of Invite. The server marks such an offer
+-- with the same tabard (TabardGossipIcon) before the whisper; the guild roster says it too, should the mark be
+-- missing. The roster is asked for again at each offer (the client throttles it).
 local guildTabard = { ICON = "Interface\\GossipFrame\\TabardGossipIcon", names = {} }
 
 function guildTabard.Refresh()
@@ -2633,6 +2938,38 @@ end
 
 function guildTabard.Is(offer)
 	return offer.guild or (IsInGuild() and guildTabard.names[offer.name]) or false
+end
+
+-- 3.7: the offers as shown: the guild's bots first (nearest the bar), then the others, each group in the order they
+-- came. Every offer is in it; `toasts` itself keeps the order of arrival.
+function complete.Order()
+	local order = {}
+	for _, offer in ipairs(toasts) do if guildTabard.Is(offer) then table.insert(order, offer) end end
+	for _, offer in ipairs(toasts) do if not guildTabard.Is(offer) then table.insert(order, offer) end end
+	return order
+end
+
+-- What the rows show. With the mouse over them the rows keep their place, new offers last: a guild offer coming in
+-- must not slide another bot under a click on Invite.
+function complete.Rows(held)
+	local order = complete.Order()
+	if held and complete.shown then
+		local kept, seen = {}, {}
+		for _, old in ipairs(complete.shown) do
+			for _, offer in ipairs(order) do
+				if offer.name == old.name then table.insert(kept, offer); seen[offer] = true end
+			end
+		end
+		for _, offer in ipairs(order) do if not seen[offer] then table.insert(kept, offer) end end
+		order = kept
+	end
+	complete.shown = order
+	return order
+end
+
+-- Half a second after a row took another offer, its buttons answer again.
+function complete.Settled(toast)
+	return GetTime() - (toast.changedAt or 0) >= 0.5
 end
 
 guildTabard.frame = CreateFrame("Frame")
@@ -2665,7 +3002,6 @@ local function BuildToasts()
 		toast.invite:SetWidth(56)
 		toast.invite:SetHeight(18)
 		toast.invite:SetPoint("RIGHT", -22, 0)
-		-- By leewheel 20261224 回植上游 3.5.1 公会徽记
 		toast.guild = CreateFrame("Frame", nil, toast)
 		toast.guild:SetWidth(16)
 		toast.guild:SetHeight(16)
@@ -2683,7 +3019,7 @@ local function BuildToasts()
 		toast.guild:Hide()
 		toast.invite:SetScript("OnClick", function(self)
 			local name = self:GetParent().offerName
-			if name then InviteUnit(name) end
+			if name and complete.Settled(self:GetParent()) then complete.Invite(name) end
 		end)
 		toast.close = CreateFrame("Button", nil, toast, "UIPanelCloseButton")
 		toast.close:SetWidth(20)
@@ -2691,6 +3027,7 @@ local function BuildToasts()
 		toast.close:SetPoint("RIGHT", 0, 0)
 		toast.close:SetScript("OnClick", function(self)
 			local name = self:GetParent().offerName
+			if not complete.Settled(self:GetParent()) then return end
 			for i = #toasts, 1, -1 do
 				if toasts[i].name == name then table.remove(toasts, i) end
 			end
@@ -2698,6 +3035,16 @@ local function BuildToasts()
 		toast:Hide()
 		toastFrames[i] = toast
 	end
+	local all = CreateFrame("Button", nil, bar, "UIPanelButtonTemplate")
+	all:SetWidth(130)
+	all:SetHeight(22)
+	all:SetScript("OnClick", complete.InviteAll)
+	all.info = all:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	all.info:SetPoint("LEFT", all, "RIGHT", 8, 0)
+	all.info:SetWidth(240)
+	all.info:SetJustifyH("LEFT")
+	all:Hide()
+	complete.button = all
 end
 
 local function RefreshToasts()
@@ -2714,9 +3061,17 @@ local function RefreshToasts()
 			table.remove(toasts, i)
 		end
 	end
+	complete.Tick()
+	local held = false
+	for _, toast in ipairs(toastFrames) do
+		if toast.offerName and MouseIsOver(toast) then held = true end
+	end
+	local rows = complete.Rows(held)
 	for i, toast in ipairs(toastFrames) do
-		local offer = toasts[i]
+		local offer = rows[i]
 		if offer then
+			-- Another bot in this row: its buttons wait a moment, so a double click does not take the next bot too.
+			if toast.offerName ~= offer.name then toast.changedAt = now end
 			toast.offerName = offer.name
 			toast.text:SetText(offer.name)
 			toast.info:SetText("|cffaaaaaa" .. offer.class .. " " .. offer.level .. "|r")
@@ -2727,6 +3082,105 @@ local function RefreshToasts()
 			toast.offerName = nil
 			toast:Hide()
 		end
+	end
+	-- 3.7: a bar hidden by the player and shown for the offers hides again with the last one.
+	if state.barForOffer and #toasts == 0 then
+		state.barForOffer = nil
+		if SquidBotsLiteCharDB.hidden then bar:Hide() end
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- 3.7: first steps, three bubbles by the bar, one after the other. Only for a new install, once for the account: noted
+-- as seen when the first one shows, so neither a reload nor another character plays them again. /sbl tips on demand.
+-- ---------------------------------------------------------------------------
+local tips = { DELAY = 5, STEPS = { "recruit", "bar", "follow" } }
+
+function tips.Build()
+	local f = CreateFrame("Frame", "SquidBotsLiteTips", bar)
+	f:SetWidth(270)
+	f:SetHeight(116)
+	f:SetFrameStrata("DIALOG")
+	f:SetClampedToScreen(true)
+	f:EnableMouse(true)
+	f:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+		tile = true, tileSize = 16, edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+	f:SetBackdropColor(0.05, 0.05, 0.08, 0.95)
+	f:SetBackdropBorderColor(1, 0.82, 0)
+	f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	f.title:SetPoint("TOPLEFT", 12, -10)
+	f.text = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	f.text:SetPoint("TOPLEFT", 12, -28)
+	f.text:SetWidth(246)
+	f.text:SetJustifyH("LEFT")
+	f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+	f.close:SetPoint("TOPRIGHT", 2, 2)
+	f.close:SetScript("OnClick", function() tips.Show(nil) end)
+	f.next = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.next:SetWidth(110)
+	f.next:SetHeight(20)
+	f.next:SetPoint("BOTTOMRIGHT", -10, 8)
+	f.next:SetScript("OnClick", function() tips.Show(tips.step and tips.step < #tips.STEPS and tips.step + 1 or nil) end)
+	f:Hide()
+	-- Escape closes it, for good, but only while it can be seen: hidden with the bar it is still "shown" itself and
+	-- comes back with it, so it leaves the game's list meanwhile (not when Escape closes it: the game is reading the list).
+	f:SetScript("OnHide", function(self)
+		if not self:IsShown() then tips.step = nil return end
+		for i = #UISpecialFrames, 1, -1 do
+			if UISpecialFrames[i] == "SquidBotsLiteTips" then table.remove(UISpecialFrames, i) end
+		end
+	end)
+	f:SetScript("OnShow", function()
+		-- Back after a fear, a stun or a charm: the same bubble.
+		tips.step = tips.step or tips.last
+		for _, name in ipairs(UISpecialFrames) do if name == "SquidBotsLiteTips" then return end end
+		table.insert(UISpecialFrames, "SquidBotsLiteTips")
+	end)
+	SquidBotsLite_KeepOnControlLoss(f)
+	tips.frame = f
+end
+
+-- Under the bar; above it, and above the offers, when the bar is low on the screen.
+function tips.Place()
+	local f, key = tips.frame, tips.STEPS[tips.step]
+	local anchor = key == "bar" and bar or buttons[key]
+	f:ClearAllPoints()
+	if (bar:GetBottom() or 0) > 150 then
+		f:SetPoint("TOP", anchor, "BOTTOM", 0, -16)
+	else
+		local offers = #toasts * 36 + (complete.button and complete.button:IsShown() and 28 or 0)
+		f:SetPoint("BOTTOM", anchor, "TOP", 0, 12 + offers)
+	end
+end
+
+-- Bubble `step`, or none: closed for good.
+function tips.Show(step)
+	tips.step = step
+	if not step then
+		if tips.frame then tips.frame:Hide() end
+		return
+	end
+	tips.last = step
+	SquidBotsLiteDB.tips = 1
+	if not tips.frame then tips.Build() end
+	local f = tips.frame
+	f.title:SetText(L["TIP" .. step])
+	f.text:SetText(L["TIP" .. step .. "_T"])
+	f.next:SetText(step < #tips.STEPS and string.format(L.TIP_NEXT, step) or L.TIP_END)
+	tips.Place()
+	f:Show()
+end
+
+-- Every 0.3 s: the first bubble once the bar is on screen (not during a new character's opening film), out of combat;
+-- then its place, as the bar moves or offers come.
+function tips.Tick(now)
+	if tips.step then tips.Place() return end
+	if not tips.fresh then return end
+	if not bar:IsVisible() or UnitAffectingCombat("player") then tips.at = nil return end
+	tips.at = tips.at or now
+	if now - tips.at >= tips.DELAY then
+		tips.fresh = nil
+		tips.Show(1)
 	end
 end
 
@@ -2766,7 +3220,7 @@ function SquidBotsLite_OnlineAlts()
 	return list
 end
 
--- "Bot roster: +Aria Dawn , -Brom Warrior": + logged in as a bot, - offline. The server names the class only
+-- "Bot roster: +First Alt , -Secondalt Warrior": + logged in as a bot, - offline. The server names the class only
 -- for the WotLK classes (blank for a CoA class), and a CoA name may hold a space. The random bots of the
 -- group come last with a +, so a + counts only for a name once seen offline (an alt) or out of the group.
 local function ParseRoster(text)
@@ -2823,9 +3277,9 @@ local function ParseRoster(text)
 			if not SquidBotsLiteDB.alts[list[i].name] and signs[list[i].name] ~= "-" and inParty[list[i].name] then table.remove(list, i) end
 		end
 	end
-	-- 2.9.5: every roster (3.0: a random bot as the server says, else its " Bot" surname). "Enminthi Bot" was taken for an alt by older
+	-- 2.9.5: every roster (3.0: a random bot as the server says, else its " Bot" surname). "Example Bot" was taken for an alt by older
 	-- versions (a team's "add: X - ok", kept as a linked account's). The roster wins: a name it gives as this
-	-- account's ("-", or "+" out of the group) stays an alt whatever its shape ("Dez Alt", "Squid Herbs"). A " Bot"
+	-- account's ("-", or "+" out of the group) stays an alt whatever its shape ("First Alt", "Second Alt"). A " Bot"
 	-- name it does not give so is a random bot; any other name it does not list and not linked is gone.
 	local function OwnInRoster(name)
 		return signs[name] == "-" or (signs[name] == "+" and not inParty[name])
@@ -2950,7 +3404,7 @@ local function AskAltStats()
 	for _, alt in ipairs(roster) do
 		if alt.online and (not altStatsAt[alt.name] or now - altStatsAt[alt.name] > 60) then
 			altStatsAt[alt.name] = now
-			AutoAsk(alt.name, "stats")
+			Whisper(alt.name, "stats")
 		end
 		-- Its specialization too, once a session, if it is in the group (the panel of specializations asks the same).
 		local info = SquidBotsLiteDB.altInfo and SquidBotsLiteDB.altInfo[alt.name]
@@ -2961,15 +3415,16 @@ local function AskAltStats()
 	end
 end
 
-local function InStatsWindow(name)
-	return altStatsAt[name] and GetTime() - altStatsAt[name] < 5
+local function IsStatsAnswer(message, name)
+	return altStatsAt[name] and GetTime() - altStatsAt[name] < K.STATS_WINDOW
+		and (message:find("%|cffffffff XP", 1, true) or message:find("|h|cffffffff Bag", 1, true)) and true or false
 end
-ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER", function(_, _, message, name)
-	if InStatsWindow(name) and (message:find(" XP", 1, true) or message:find("^%d+[gsc]")) then return true end
-end)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER_INFORM", function(_, _, message, name)
-	if InStatsWindow(name) and message == "stats" then return true end
-end)
+-- A bot answers on the channel of the last order it got within a second, so the group channels too.
+for _, e in ipairs({ "CHAT_MSG_WHISPER", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER" }) do
+	ChatFrame_AddMessageEventFilter(e, function(_, _, message, name)
+		if IsStatsAnswer(message, name) then return true end
+	end)
+end
 
 local function RefreshAlts()
 	if not altsFrame then return end
@@ -3640,12 +4095,14 @@ local function ProbeRoles()
 		local unit = (raid > 0 and "raid" or "party") .. i
 		local name = UnitName(unit)
 		if name and name ~= UNKNOWNOBJECT and name ~= UnitName("player") and not roleByName[name] and UnitIsConnected(unit)
-			and not probedAt[name]
+			-- 3.7: a second and last question 2 minutes later (an answer can get lost).
+			and (not probedAt[name] or (not state.probedTwice[name] and now - probedAt[name] > K.PROBE_AGAIN))
 			and LooksLikeBot(name) then
 			firstSeen[name] = firstSeen[name] or now
 			if now - firstSeen[name] >= K.PROBE_DELAY then
+				if probedAt[name] then state.probedTwice[name] = true end
 				probedAt[name] = now
-				AutoAsk(name, "co ?")
+				Whisper(name, "co ?")
 			end
 		end
 	end
@@ -3679,7 +4136,7 @@ end
 -- DungeonClear addon asking roles too): forming a raid of bots showed one line per bot. The bot's answer still
 -- shows when this addon did not ask.
 local function HideProbe(_, event, message, name)
-	if (InProbeWindow(name) and message == "co ?") or AwaitsStrategies(name, message) or Hushed(name) then
+	if (InProbeWindow(name) and message == "co ?") or AwaitsStrategies(name, message) then
 		return true
 	end
 	if event == "CHAT_MSG_WHISPER_INFORM" and message == "co ?" and name and IsCoaBot(name) and UnitOf(name) then
@@ -3687,7 +4144,8 @@ local function HideProbe(_, event, message, name)
 	end
 end
 -- A bot answers on the channel of the last order it got within a second, so party too.
-for _, e in ipairs({ "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER" }) do
+for _, e in ipairs({ "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER",
+	"CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER" }) do
 	ChatFrame_AddMessageEventFilter(e, HideProbe)
 end
 
@@ -3695,22 +4153,39 @@ end
 -- acknowledgement, 24 lines for a raid of 25. With more than 5 members those exact lines from a bot of the group
 -- are hidden and counted, and one line says it after a second. A free whisper or an AI MIND+ answer is never one of
 -- them; a group of 5 or less is unchanged. /sbl acks off shows each line again.
-local acks = { GATHER = 1, pending = {}, WORDS = { Following = "following", Staying = "staying", Fleeing = "fleeing",
-	["Running away"] = "running away", Grinding = "grinding", Attacking = "attacking",
-	["Moving away from group"] = "moving away from the group" } }
+-- 3.7: in every language the realm's bots speak (ai_playerbot_texts, its older texts too), without the final "." or "!".
+local acks = { GATHER = 1, pending = {}, WORDS = {}, TEXTS = {
+	following = { "Following", "Je suis", "Folge", "Folge dir", "跟随中", "正在跟随", "Te sigo", "Следую" },
+	staying = { "Staying", "Je reste ici", "Bleibe hier", "Bleibe stehen", "待命中", "留在原地", "Me quedo aqui", "Остаюсь", "Стою" },
+	fleeing = { "Fleeing", "Je m'enfui", "Fliehe", "逃跑中", "Huyendo", "Убегаю" },
+	["running away"] = { "Running away", "Je m'enfuis", "Ich laufe weg", "도망치는 중입니다", "正在逃跑", "Estoy huyendo" },
+	grinding = { "Grinding", "Grinde", "Farme", "刷怪中", "正在刷怪", "Farmeando", "Фармлю", "Гриндю" },
+	attacking = { "Attacking", "Attaque en cours", "Greife an", "攻击中", "正在攻击", "Atacando", "Атакую" },
+	["moving away from the group"] = { "Moving away from group", "Je m'éloigne du groupe", "Ich entferne mich von der Gruppe",
+		"파티에서 멀어지는 중입니다", "正在远离队伍", "正在遠離隊伍", "Me estoy alejando del grupo", "Отхожу от группы" },
+} }
+for word, texts in pairs(acks.TEXTS) do
+	for _, text in ipairs(texts) do acks.WORDS[text] = word end
+end
+
+-- The acknowledgement a line is ("following"...), or nil.
+function acks.Word(message)
+	return message and acks.WORDS[(message:gsub("’", "'"):gsub("[%s%.!]+$", ""))]
+end
 
 function acks.Applies(message, name)
-	return SquidBotsLiteDB.ackSummary ~= false and acks.WORDS[message] ~= nil and GetNumRaidMembers() > 5
+	return SquidBotsLiteDB.ackSummary ~= false and acks.Word(message) ~= nil and GetNumRaidMembers() > 5
 		and name ~= nil and IsCoaBot(name) and UnitOf(name) ~= nil
 end
 
 -- Counted from the event (once), hidden by the filter (it runs once per chat frame).
 function acks.OnWhisper(message, name)
 	if not acks.Applies(message, name) then return end
-	local entry = acks.pending[message]
+	local word = acks.Word(message)
+	local entry = acks.pending[word]
 	if not entry then
-		entry = { count = 0, at = GetTime(), seen = {} }
-		acks.pending[message] = entry
+		entry = { count = 0, at = GetTime(), seen = {}, text = message }
+		acks.pending[word] = entry
 	end
 	if not entry.seen[name] then
 		entry.seen[name] = true
@@ -3719,10 +4194,10 @@ function acks.OnWhisper(message, name)
 end
 
 function acks.Tick(now)
-	for message, entry in pairs(acks.pending) do
+	for word, entry in pairs(acks.pending) do
 		if now - entry.at >= acks.GATHER then
-			acks.pending[message] = nil
-			Print(string.format(L.ACKS, entry.count, SquidBotsLiteDB.lang == "fr" and message or acks.WORDS[message]))
+			acks.pending[word] = nil
+			Print(string.format(L.ACKS, entry.count, SquidBotsLiteDB.lang == "fr" and entry.text or word))
 		end
 	end
 end
@@ -3737,7 +4212,7 @@ acks.frame:SetScript("OnUpdate", function() if next(acks.pending) then acks.Tick
 
 local function OnWhisper(message, sender)
 	if OnSpecReply(message, sender) then return end
-	if InStatsWindow(sender) and (message:find(" XP", 1, true) or message:find("^%d+[gsc]")) then
+	if IsStatsAnswer(message, sender) then
 		SquidBotsLite_NoteStats(sender, message)
 		RefreshAlts()
 		return
@@ -3807,12 +4282,20 @@ local function OnWhisper(message, sender)
 		end
 	end
 	-- Shown for the offer, without changing the player's /sbl hide choice.
-	if not bar:IsShown() then bar:Show() end
+	if not bar:IsShown() then
+		bar:Show()
+		state.barForOffer = true
+	end
 	RefreshToasts()
 end
 
 local function OnGroupChat(message, sender)
 	if OnSpecReply(message, sender) then return end
+	if IsStatsAnswer(message, sender) then
+		SquidBotsLite_NoteStats(sender, message)
+		RefreshAlts()
+		return
+	end
 	if AwaitsStrategies(sender, message) then
 		OnStrategies(message, sender)
 		return
@@ -3872,7 +4355,8 @@ end)
 
 -- The tank sends every player of its group "DC" addon messages (STATUS, CHAT); nothing is sent to read them. STATUS fields:
 -- 1 "STATUS", 2 enabled, 3 boss entry, 4 next boss, 5 stall reason, 6 skipped, 7 state, 8 detail (English),
--- 9 pull setting (0 Leeroy, 1 Advanced, 2 Dynamic), 10 Dynamic's choice for the current pack.
+-- 9 pull setting (0 Leeroy, 1 Advanced, 2 Dynamic), 10 Dynamic's choice for the current pack,
+-- 11 Fast mode (1 on, 0 off; field 9 says 0 meanwhile). No field 11: a clear before 3.7, without Fast.
 function dc.OnAddon(message)
 	local parts, start = {}, 1
 	while true do
@@ -3881,15 +4365,40 @@ function dc.OnAddon(message)
 		if not tab then break end
 		start = tab + 1
 	end
+	-- The answers to dc.Cmd (one's own "CMD" may come back too: nothing to read in it).
+	if parts[1] == "HELLO" or parts[1] == "DISABLED" then
+		dc.module, dc.waitUntil, dc.helloUntil, dc.noHello = parts[1] == "HELLO" and "on" or "off", nil, nil, nil
+		dc.answeredAt = GetTime()
+		-- After a /reload in the middle of a clear, HELLO does not say how it stands: asked for (the answer is a STATUS).
+		if dc.module == "on" and dc.InDungeon() and GetNumPartyMembers() + GetNumRaidMembers() > 0 then dc.Cmd("status\tsilent") end
+		dc.RefreshPanel()
+		return
+	elseif parts[1] == "ERROR" then
+		-- Only the answer to a click: the probe's is for nobody, and the DungeonClear addon prints its own.
+		if dc.orderAt and GetTime() - dc.orderAt < 5 and parts[2] and not IsAddOnLoaded("DungeonClear") then
+			dc.orderAt, dc.resumeUntil = nil, nil
+			DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[" .. L.DC_LINE .. "]|r " .. parts[2])
+		end
+		return
+	end
 	-- "CHAT": the tank's lines for the player (why the clear stopped or paused, a door, a stall, "pulling X"),
 	-- sent only on the addon channel, so without this they would never show.
 	if parts[1] == "CHAT" then
+		-- A line on the addon channel while the state is unknown asks for it. ("Paused while you were offline" is a system
+		-- line, not one of these: the state then comes with HELLO's or the panel's question.)
+		if not dc.state and not dc.stateAt then
+			dc.stateAt = GetTime()
+			dc.Cmd("status\tsilent")
+		end
 		local text = message:match("^CHAT\t(.*)$")
-		-- "Dungeon clear is not enabled for Heroic dungeons on this realm.": the tank already says it in the chat.
-		if text and text:find("^Dungeon clear is not enabled for") then return end
 		-- 3.4: the stand-alone DungeonClear addon prints the same line as "[DC] ...": with it loaded, it speaks alone.
 		if IsAddOnLoaded("DungeonClear") then return end
-		if text and text ~= "" then DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[" .. L.DC_LINE .. "]|r " .. text) end
+		-- "Not enabled for Heroic dungeons on this realm.": the bot's master also gets it from the bot, before or after;
+		-- the others only here. Same words within 3 s: said once (whatever their language).
+		if text and text ~= "" and not (dc.heard == text and GetTime() - dc.heardAt < 3) then
+			dc.said, dc.saidAt = text, GetTime()
+			DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[" .. L.DC_LINE .. "]|r " .. text)
+		end
 		return
 	end
 	-- 2.9.5: "MTEV <id> ready|running|done|left <name>": a boss event for the player who leads as main tank.
@@ -3916,10 +4425,14 @@ function dc.OnAddon(message)
 		return
 	end
 	if parts[1] ~= "STATUS" then return end
-	if dc.module ~= "on" then dc.module, dc.waitUntil = "on", nil end
+	if dc.module ~= "on" then dc.module, dc.waitUntil, dc.helloUntil = "on", nil, nil end
 	dc.pull = tonumber(parts[9] or "")
-	local wasRunning = dc.enabled
+	dc.fast = nil
+	if parts[11] == "1" or parts[11] == "0" then dc.fast = parts[11] == "1" end
+	local wasRunning, wasPaused = dc.enabled, dc.state == "paused"
 	dc.enabled, dc.state, dc.detail, dc.stall = parts[2] == "1", parts[7] or "", parts[8] or "", parts[5] or ""
+	if (dc.state == "paused") ~= wasPaused then dc.flipAt = GetTime() end
+	if dc.state ~= "paused" then dc.resumeUntil = nil end
 	-- A clear that starts (whoever started it) turns Main tank off: the two never run together.
 	if dc.enabled and not wasRunning and SquidBotsLite_MainTankOffForDc then SquidBotsLite_MainTankOffForDc() end
 	dc.nextBoss = parts[4] ~= "None" and parts[4] or nil
@@ -3944,6 +4457,10 @@ function dc.OnAddon(message)
 	dc.line:Show()
 	dc.RefreshPanel()
 	if SquidBotsLite_MainTankRefresh then SquidBotsLite_MainTankRefresh() end
+	-- The click on Pause that waited for this answer (dc.Pause).
+	local waited = dc.pauseAt
+	dc.pauseAt = nil
+	if waited and GetTime() - waited < 2 and dc.enabled and dc.state ~= "paused" then dc.Pause() end
 end
 
 -- ---------------------------------------------------------------------------
@@ -4037,13 +4554,14 @@ function dc.BuildPanel()
 		end
 	end
 	Row(-110, { { 74, "DC_ON", function() dc.Start() end, "TIP_DC_ON", "on" }, { 74, "DC_OFF", function() dc.Send("off") end, "TIP_DC_OFF", "off" },
-		{ 74, "DC_PAUSE_B", function() dc.Send("pause") end, "TIP_DC_PAUSE", "pause" },
+		{ 74, "DC_PAUSE_B", function() dc.Pause() end, "TIP_DC_PAUSE", "pause" },
 		{ 74, "DC_SKIP_B", function() dc.Send("skip") end, "TIP_DC_SKIP" } })
 	f.pullTitle = dc.Heading(f, -138)
-	-- ".dc pull off|on|dynamic": off = Leeroy, on = Advanced; the lit one follows the tank's STATUS.
+	-- ".dc pull off|on|dynamic|fast": off = Leeroy, on = Advanced; Fast only where the clear has it. The lit one follows the tank's STATUS.
 	Row(-152, { { 100, "DC_P_DYN", function() dc.Send("pull dynamic") end, "TIP_DC_P_DYN", "pullDyn" },
 		{ 98, "DC_P_LEEROY", function() dc.Send("pull off") end, "TIP_DC_P_LEEROY", "pullLeeroy" },
-		{ 98, "DC_P_ADV", function() dc.Send("pull on") end, "TIP_DC_P_ADV", "pullAdv" } })
+		{ 98, "DC_P_ADV", function() dc.Send("pull on") end, "TIP_DC_P_ADV", "pullAdv" },
+		{ 74, "DC_P_FAST", function() dc.Send("pull fast") end, "TIP_DC_P_FAST", "pullFast" } })
 	dc.Rule(f, -180)
 	f.bossTitle = dc.Heading(f, -188)
 	local refresh = dc.Button(f, 80, "DC_REFRESH", function() dc.AskBosses() end, "TIP_DC_REFRESH")
@@ -4304,6 +4822,16 @@ function dc.RefreshPanel()
 		if button.label then button:SetText(L[button.label]) end
 		if off then button:Disable() else button:Enable() end
 	end
+	-- Three pull modes over the width, or four with Fast.
+	local x = 16
+	for i, key in ipairs({ "pullDyn", "pullLeeroy", "pullAdv", "pullFast" }) do
+		local width = dc.fast ~= nil and 74 or i == 1 and 100 or 98
+		f[key]:SetWidth(width)
+		f[key]:ClearAllPoints()
+		f[key]:SetPoint("TOPLEFT", x, -152)
+		x = x + width + 4
+	end
+	if dc.fast ~= nil then f.pullFast:Show() else f.pullFast:Hide() end
 	local bosses = off and {} or (dc.bosses or {})
 	local shown = math.min(#bosses, dc.ROWS)
 	-- The panel fits the list: no empty space under a short dungeon.
@@ -4340,8 +4868,9 @@ function dc.RefreshPanel()
 	if dc.enabled then f.on:Disable() else f.off:Disable() end
 	if not dc.enabled then f.pause:Disable() end
 	for key, value in pairs({ pullLeeroy = 0, pullAdv = 1, pullDyn = 2 }) do
-		if dc.pull == value then f[key]:LockHighlight() else f[key]:UnlockHighlight() end
+		if dc.pull == value and not dc.fast then f[key]:LockHighlight() else f[key]:UnlockHighlight() end
 	end
+	if dc.fast then f.pullFast:LockHighlight() else f.pullFast:UnlockHighlight() end
 	f.empty:SetText(#bosses == 0 and L.DC_NO_LIST or "")
 	local dead, total = 0, 0
 	for _, boss in ipairs(bosses) do
@@ -4411,7 +4940,8 @@ function dc.TickLine()
 end
 
 ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function(_, _, message)
-	if dc.IsAnswer(message) and dc.JustAnswered() then return true end
+	if dc.IsAnswer(message) and dc.JustAnswered() and not dc.JustOrdered() then return true end
+	if dc.said and GetTime() - dc.saidAt < 3 and dc.BotLine(message) == dc.said then return true end
 end)
 for _, e in ipairs({ "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM" }) do
 	ChatFrame_AddMessageEventFilter(e, function(_, _, message, name)
@@ -4425,11 +4955,16 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function(self, event, arg1, arg2)
 	if event == "ADDON_LOADED" and arg1 == "SquidBotsLite" then
 		SquidBotsLiteDB = SquidBotsLiteDB or {}
+		-- A new install only (the language is saved from the first load on): a player who had the addon before knows it.
+		-- 0: still to be shown, kept until the first bubble, however short the first sessions are.
+		if SquidBotsLiteDB.lang == nil and SquidBotsLiteDB.tips == nil then SquidBotsLiteDB.tips = 0 end
+		tips.fresh = SquidBotsLiteDB.tips == 0
 		if not SquidBotsLiteCharDB then
 			-- First load on this character since 2.0: start from the account-wide place and state of 1.9.
 			SquidBotsLiteCharDB = { point = SquidBotsLiteDB.point, hidden = SquidBotsLiteDB.hidden, scale = 1 }
 		end
 		SetLanguage(SquidBotsLiteDB.lang)
+		state.Restore()
 	elseif event == "PLAYER_LOGIN" then
 		BuildBar()
 		BuildOverlays()
@@ -4453,6 +4988,9 @@ events:SetScript("OnEvent", function(self, event, arg1, arg2)
 			RefreshToasts()
 			RefreshRelease()
 			ProbeRoles()
+			who.Tick()
+			state.Tick(GetTime())
+			tips.Tick(GetTime())
 			TickAlts()
 			TickSpecs()
 			dc.Tick()
@@ -4476,7 +5014,7 @@ events:SetScript("OnEvent", function(self, event, arg1, arg2)
 		dc.OnSystem(arg1)
 		lfgc.OnSystem(arg1)
 		if OnSystem(arg1) then return end
-		-- "Kegarink Bot joins as tank": a bot name can hold a space since CoA Bots 1.5 (CoaBotSurname).
+		-- "Example Bot joins as tank": a bot name can hold a space since CoA Bots 1.5 (CoaBotSurname).
 		local name, role = arg1:match("^(.-) joins as (%a+)")
 		if name and ROLE_COORDS[role] then
 			roleByName[name] = role
@@ -4513,6 +5051,7 @@ SlashCmdList["SQUIDBOTSLITE"] = function(message)
 		AltsTexts()
 		RefreshAlts()
 		SpecsTexts()
+		if tips.step then tips.Show(tips.step) end
 		-- The key binding names of the other bars, in the new language without a reload.
 		if SquidBotsLite_MainTankBindingNames then SquidBotsLite_MainTankBindingNames() end
 		if SquidBotsLite_KeySpells and SquidBotsLite_KeySpells.BindingNames then SquidBotsLite_KeySpells.BindingNames() end
@@ -4543,6 +5082,8 @@ SlashCmdList["SQUIDBOTSLITE"] = function(message)
 		SquidBotsLite_SheetOnTrade(string.lower(rest) ~= "off")
 	elseif command == "sheetdebug" and SquidBotsLite_SheetDebug then
 		SquidBotsLite_SheetDebug()
+	elseif command == "weights" and SquidBotsLite_Weights then
+		SquidBotsLite_Weights.Open(rest)
 	elseif command == "bot" and SquidBotsLite_OpenSheet then
 		SquidBotsLite_OpenSheet(rest)
 	elseif command == "spec" or command == "specs" then
@@ -4571,6 +5112,9 @@ SlashCmdList["SQUIDBOTSLITE"] = function(message)
 		SetBarShown(true)
 	elseif command == "minimap" and SquidBotsLite_MinimapToggle then
 		SquidBotsLite_MinimapToggle()
+	elseif command == "tips" then
+		SetBarShown(true)
+		tips.Show(1)
 	elseif command == "show" then
 		SetBarShown(true)
 	elseif command == "hide" then
