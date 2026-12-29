@@ -935,7 +935,7 @@ function W.Build()
 	f.filter:SetHeight(W.BUTTON_H)
 	f.filter:SetPoint("TOPLEFT", 18, -68)
 	W.StyleButton(f.filter, W.ICONS.filter)
-	f.filter:SetScript("OnClick", function() W.FilterMenu() end)
+	f.filter:SetScript("OnClick", function() W.ArtisanFilterMenu() end)
 	f.menu = CreateFrame("Frame", "SquidBotsLiteWorldMenu", UIParent, "UIDropDownMenuTemplate")
 	-- The Guild tab: a banner (the guild, its members online, free bots, the activity under way with Cancel) holding the
 	-- four views as smaller buttons, apart from the main tabs.
@@ -1267,7 +1267,7 @@ function W.Scroll(delta)
 end
 
 -- The professions the artisans have, to filter on.
-function W.FilterMenu()
+function W.ArtisanFilterMenu()
 	local seen, ids = {}, {}
 	for _, b in ipairs(W.art.bots) do
 		for _, sk in ipairs(b.skills) do if not seen[sk.id] then seen[sk.id] = true; table.insert(ids, sk.id) end end
@@ -1823,7 +1823,10 @@ function W.Refresh()
 		f.askLine:SetText("")
 	end
 	local catControls = { f.search, f.catRefresh, f.slotBtn, f.usable, f.usableText, f.prev, f.next, f.pageText }
-	for _, c in ipairs(catControls) do if cat then c:Show() else c:Hide() end end
+	-- The recipes use the box and the sort button too: hiding the box, even to show it again, takes its focus away.
+	for _, c in ipairs(catControls) do
+		if cat or (recipes and (c == f.search or c == f.slotBtn)) then c:Show() else c:Hide() end
+	end
 	-- The box keeps each view's own text (the catalogue's search, the recipes' search).
 	local searchFor = recipes and "recipes" or cat and "cat" or nil
 	if searchFor and f.searchFor ~= searchFor then
@@ -1833,8 +1836,6 @@ function W.Refresh()
 	f.search:ClearAllPoints()
 	f.search:SetPoint("TOPLEFT", 24, recipes and -68 or -142)
 	if recipes then
-		f.search:Show()
-		f.slotBtn:Show()
 		f.searchHint:SetText((f.search:GetText() == "" and not f.search:HasFocus()) and T("A_SEARCH") or "")
 		f.slotBtn:SetText(string.format(T("A_SORT"), T("A_SORT_" .. (W.art.sort or "best"))))
 		W.PlaceText(f.slotBtn)
